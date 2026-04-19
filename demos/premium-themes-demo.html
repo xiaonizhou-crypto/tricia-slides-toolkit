@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>Premium Themes — Tricia Notes Design System v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#080808;
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;overflow:hidden;
+  font-family:'Inter',sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ═══ SLIDE SHELL ═══ */
+.deck{position:relative;width:430px;height:538px;}
+.slide{
+  position:absolute;inset:0;
+  width:430px;height:538px;
+  overflow:hidden;
+  opacity:0;pointer-events:none;
+  transition:opacity 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.slide.active{opacity:1;pointer-events:auto;}
+
+/* ═══ GRAIN OVERLAY (共用) ═══ */
+.slide::after{
+  content:"";position:absolute;inset:-50%;
+  width:200%;height:200%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+  background-size:182px;
+  opacity:0.055;pointer-events:none;z-index:20;
+}
+
+/* ═══ 共用排版系统 ═══ */
+.tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10px;font-weight:600;letter-spacing:0.1em;
+  text-transform:uppercase;padding:5px 12px;border-radius:100px;
+  font-family:'Space Grotesk',sans-serif;
+}
+.slide h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:40px;font-weight:700;line-height:1.07;
+  letter-spacing:-0.03em;
+}
+.slide h2{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:22px;font-weight:600;line-height:1.2;
+  letter-spacing:-0.02em;
+}
+.slide p{font-size:14px;font-weight:400;line-height:1.6;letter-spacing:0.005em;}
+.mono{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.08em;}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:44px;font-weight:700;line-height:1;letter-spacing:-0.04em;}
+.stat-lbl{font-size:11px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;margin-top:4px;opacity:0.5;}
+.footer{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:12px 28px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:10px;font-weight:500;letter-spacing:0.06em;
+  font-family:'Space Grotesk',sans-serif;
+  z-index:10;
+}
+.content{position:relative;z-index:5;padding:28px 28px 48px;}
+
+/* ═══ REVEAL ANIMATIONS ═══ */
+.r{opacity:0;transform:translateY(20px);transition:opacity 0.65s cubic-bezier(0.16,1,0.3,1),transform 0.65s cubic-bezier(0.16,1,0.3,1);}
+.r.on{opacity:1;transform:none;}
+.r-blur{opacity:0;filter:blur(8px);transform:translateY(12px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1),filter 0.7s cubic-bezier(0.16,1,0.3,1),transform 0.7s cubic-bezier(0.16,1,0.3,1);}
+.r-blur.on{opacity:1;filter:none;transform:none;}
+.r-scale{opacity:0;transform:scale(0.88);transition:opacity 0.6s cubic-bezier(0.16,1,0.3,1),transform 0.6s cubic-bezier(0.16,1,0.3,1);}
+.r-scale.on{opacity:1;transform:none;}
+
+/* ══════════════════════════════════════════════
+   THEME 1: 深海蓝 DEEP NAVY
+══════════════════════════════════════════════ */
+.t-navy{background:#0C1120;}
+.t-navy .glow-layer{
+  position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 25%,rgba(58,130,255,0.14) 0%,transparent 60%),
+    radial-gradient(ellipse 55% 45% at 85% 75%,rgba(124,58,237,0.10) 0%,transparent 60%);
+}
+.t-navy .dot-grid{
+  position:absolute;inset:0;z-index:2;
+  background-image:radial-gradient(rgba(255,255,255,0.06) 1px,transparent 1px);
+  background-size:22px 22px;
+  -webkit-mask:radial-gradient(ellipse at center,transparent 25%,black 75%);
+  mask:radial-gradient(ellipse at center,transparent 25%,black 75%);
+}
+.t-navy .tag{background:rgba(58,130,255,0.15);color:#3A82FF;border:1px solid rgba(58,130,255,0.25);}
+.t-navy h1{color:#F8FAFC;}
+.t-navy h1 span{background:linear-gradient(135deg,#3A82FF,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.t-navy p{color:#8895A7;}
+.t-navy .card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px 20px;box-shadow:0 4px 24px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.04);}
+.t-navy .stat-num{color:#3A82FF;}
+.t-navy .swatches span{display:inline-block;width:18px;height:18px;border-radius:5px;margin-right:4px;}
+.t-navy .footer{color:rgba(255,255,255,0.25);border-top:1px solid rgba(255,255,255,0.06);}
+.t-navy .anim-badge{background:rgba(58,130,255,0.1);color:#3A82FF;border:1px solid rgba(58,130,255,0.2);border-radius:6px;font-size:9px;font-weight:700;letter-spacing:0.1em;padding:3px 8px;}
+
+/* ══════════════════════════════════════════════
+   THEME 2: 暗紫星云 DARK VIOLET
+══════════════════════════════════════════════ */
+.t-violet{background:#0F0A1A;}
+.t-violet .glow-layer{
+  position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 30%,rgba(139,92,246,0.15) 0%,transparent 65%),
+    radial-gradient(ellipse 40% 40% at 80% 80%,rgba(192,132,252,0.08) 0%,transparent 55%);
+}
+.t-violet .tag{background:rgba(139,92,246,0.15);color:#A78BFA;border:1px solid rgba(139,92,246,0.25);}
+.t-violet h1{color:#EEE9FF;}
+.t-violet h1 span{background:linear-gradient(135deg,#A78BFA,#E879F9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.t-violet p{color:#9B8FB8;}
+.t-violet .card{background:rgba(139,92,246,0.06);border:1px solid rgba(139,92,246,0.15);border-radius:12px;padding:16px 20px;}
+.t-violet .stat-num{color:#A78BFA;}
+.t-violet .footer{color:rgba(255,255,255,0.2);border-top:1px solid rgba(139,92,246,0.12);}
+.t-violet .anim-badge{background:rgba(139,92,246,0.12);color:#A78BFA;border:1px solid rgba(139,92,246,0.2);border-radius:6px;font-size:9px;font-weight:700;letter-spacing:0.1em;padding:3px 8px;}
+
+/* ══════════════════════════════════════════════
+   THEME 3: 暖炭黄橙 WARM BOLD (升级版)
+══════════════════════════════════════════════ */
+.t-bold{background:#111111;}
+.t-bold .glow-layer{
+  position:absolute;inset:0;z-index:1;
+  background:radial-gradient(ellipse 70% 50% at 20% 80%,rgba(255,214,0,0.07) 0%,transparent 60%);
+}
+.t-bold .dot-grid{
+  position:absolute;inset:0;z-index:2;
+  background-image:radial-gradient(rgba(255,255,255,0.04) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+.t-bold .top-stripe{position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#FFD600,#FF5F1F);z-index:10;}
+.t-bold .tag{background:rgba(255,214,0,0.12);color:#FFD600;border:1px solid rgba(255,214,0,0.2);}
+.t-bold h1{color:#F5F5F5;}
+.t-bold h1 span{color:#FFD600;}
+.t-bold p{color:#888;}
+.t-bold .card{background:#1A1A1A;border:1px solid #252525;border-radius:12px;padding:16px 20px;}
+.t-bold .stat-num{color:#FFD600;}
+.t-bold .footer{color:#444;border-top:1px solid #222;}
+.t-bold .anim-badge{background:rgba(255,214,0,0.1);color:#FFD600;border:1px solid rgba(255,214,0,0.2);border-radius:6px;font-size:9px;font-weight:700;letter-spacing:0.1em;padding:3px 8px;}
+
+/* ══════════════════════════════════════════════
+   THEME 4: 薄荷深绿 MINT DARK
+══════════════════════════════════════════════ */
+.t-mint{background:#091510;}
+.t-mint .glow-layer{
+  position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(ellipse 65% 50% at 20% 30%,rgba(52,211,153,0.12) 0%,transparent 60%),
+    radial-gradient(ellipse 45% 40% at 80% 70%,rgba(16,185,129,0.08) 0%,transparent 55%);
+}
+.t-mint .dot-grid{
+  position:absolute;inset:0;z-index:2;
+  background-image:radial-gradient(rgba(52,211,153,0.08) 1px,transparent 1px);
+  background-size:20px 20px;
+}
+.t-mint .tag{background:rgba(52,211,153,0.12);color:#34D399;border:1px solid rgba(52,211,153,0.2);}
+.t-mint h1{color:#ECFDF5;}
+.t-mint h1 span{background:linear-gradient(135deg,#34D399,#6EE7B7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.t-mint p{color:#6EE7B7;opacity:0.7;}
+.t-mint .card{background:rgba(52,211,153,0.05);border:1px solid rgba(52,211,153,0.12);border-radius:12px;padding:16px 20px;}
+.t-mint .stat-num{color:#34D399;}
+.t-mint .footer{color:rgba(52,211,153,0.25);border-top:1px solid rgba(52,211,153,0.08);}
+.t-mint .anim-badge{background:rgba(52,211,153,0.1);color:#34D399;border:1px solid rgba(52,211,153,0.2);border-radius:6px;font-size:9px;font-weight:700;letter-spacing:0.1em;padding:3px 8px;}
+
+/* ══════════════════════════════════════════════
+   THEME 5: 雾霾淡紫 MISTY PURPLE
+══════════════════════════════════════════════ */
+.t-misty{background:#1C1928;}
+.t-misty .glow-layer{
+  position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%,rgba(167,139,250,0.09) 0%,transparent 65%),
+    radial-gradient(ellipse 50% 50% at 10% 90%,rgba(129,140,248,0.06) 0%,transparent 55%);
+}
+.t-misty .tag{background:rgba(167,139,250,0.1);color:#C4B5FD;border:1px solid rgba(167,139,250,0.18);}
+.t-misty h1{color:#F3F0FF;font-weight:600;}
+.t-misty h1 span{color:#C4B5FD;}
+.t-misty p{color:#9B93BE;}
+.t-misty .card{background:rgba(255,255,255,0.04);border:1px solid rgba(167,139,250,0.1);border-radius:14px;padding:16px 20px;backdrop-filter:blur(8px);}
+.t-misty .stat-num{color:#C4B5FD;}
+.t-misty .footer{color:rgba(167,139,250,0.3);border-top:1px solid rgba(167,139,250,0.08);}
+.t-misty .anim-badge{background:rgba(167,139,250,0.08);color:#C4B5FD;border:1px solid rgba(167,139,250,0.15);border-radius:6px;font-size:9px;font-weight:700;letter-spacing:0.1em;padding:3px 8px;}
+
+/* ══════════════════════════════════════════════
+   THEME 6: 深玫珊瑚 ROSE CORAL
+══════════════════════════════════════════════ */
+.t-rose{background:#180E13;}
+.t-rose .glow-layer{
+  position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(ellipse 70% 55% at 25% 25%,rgba(244,63,94,0.13) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 45% at 75% 75%,rgba(251,146,60,0.08) 0%,transparent 55%);
+}
+.t-rose .tag{background:rgba(244,63,94,0.12);color:#FB7185;border:1px solid rgba(244,63,94,0.2);}
+.t-rose h1{color:#FFF1F3;}
+.t-rose h1 span{background:linear-gradient(135deg,#F43F5E,#FB923C);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.t-rose p{color:#9E7B88;}
+.t-rose .card{background:rgba(244,63,94,0.05);border:1px solid rgba(244,63,94,0.12);border-radius:12px;padding:16px 20px;}
+.t-rose .stat-num{color:#FB7185;}
+.t-rose .footer{color:rgba(244,63,94,0.25);border-top:1px solid rgba(244,63,94,0.08);}
+.t-rose .anim-badge{background:rgba(244,63,94,0.1);color:#FB7185;border:1px solid rgba(244,63,94,0.18);border-radius:6px;font-size:9px;font-weight:700;letter-spacing:0.1em;padding:3px 8px;}
+
+/* ══════════════════════════════════════════════
+   THEME 7: 莫兰迪灰绿 SAGE GRAY
+══════════════════════════════════════════════ */
+.t-sage{background:#141A1E;}
+.t-sage .glow-layer{
+  position:absolute;inset:0;z-index:1;
+  background:radial-gradient(ellipse 75% 55% at 30% 40%,rgba(107,158,138,0.10) 0%,transparent 65%);
+}
+.t-sage .dot-grid{
+  position:absolute;inset:0;z-index:2;
+  background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+.t-sage .tag{background:rgba(107,158,138,0.12);color:#7FBFAA;border:1px solid rgba(107,158,138,0.18);}
+.t-sage h1{color:#E8EDF0;font-family:'Manrope',sans-serif;font-weight:800;}
+.t-sage h1 span{color:#7FBFAA;}
+.t-sage p{color:#7A909A;}
+.t-sage .card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);border-radius:10px;padding:16px 20px;}
+.t-sage .stat-num{color:#7FBFAA;font-family:'Manrope',sans-serif;}
+.t-sage .footer{color:rgba(255,255,255,0.2);border-top:1px solid rgba(255,255,255,0.05);}
+.t-sage .anim-badge{background:rgba(107,158,138,0.1);color:#7FBFAA;border:1px solid rgba(107,158,138,0.15);border-radius:6px;font-size:9px;font-weight:700;letter-spacing:0.1em;padding:3px 8px;}
+
+/* ══════════════════════════════════════════════
+   THEME 8: 撞色海报 COLOR BLOCK
+══════════════════════════════════════════════ */
+.t-block{background:#0C1120;}
+.t-block .color-block{
+  position:absolute;right:0;top:0;bottom:0;width:48%;
+  background:linear-gradient(160deg,#FFD600 0%,#FF5F1F 100%);
+  z-index:1;
+}
+.t-block .color-block::before{
+  content:"";position:absolute;left:-60px;top:0;bottom:0;width:80px;
+  background:inherit;
+  clip-path:polygon(60px 0,100% 0,100% 100%,0 100%);
+}
+.t-block .tag{background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.2);}
+.t-block h1{color:#fff;}
+.t-block h1 span{color:#FFD600;}
+.t-block p{color:rgba(255,255,255,0.6);}
+.t-block .right-text{color:#0C1120;font-weight:600;}
+.t-block .card{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:16px 20px;backdrop-filter:blur(8px);}
+.t-block .stat-num{color:#fff;}
+.t-block .footer{color:rgba(255,255,255,0.3);border-top:1px solid rgba(255,255,255,0.08);}
+.t-block .anim-badge{background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:6px;font-size:9px;font-weight:700;letter-spacing:0.1em;padding:3px 8px;}
+
+/* ═══ NAV ═══ */
+#nav{
+  position:fixed;bottom:24px;left:0;right:0;
+  display:flex;justify-content:center;align-items:center;gap:10px;
+  z-index:100;
+}
+.nav-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.15);cursor:pointer;transition:all 0.25s;}
+.nav-dot.on{background:#fff;transform:scale(1.3);}
+.nav-arr{font-size:15px;color:rgba(255,255,255,0.3);cursor:pointer;padding:4px 8px;user-select:none;transition:color 0.2s;}
+.nav-arr:hover{color:#fff;}
+
+/* ═══ BORDER BEAM (for featured cards) ═══ */
+@property --beam{syntax:'<angle>';initial-value:0deg;inherits:false;}
+.beam-card{position:relative;border-radius:13px;}
+.beam-card::before{
+  content:"";position:absolute;inset:-1px;border-radius:14px;padding:1px;
+  background:conic-gradient(from var(--beam),transparent 60%,rgba(255,255,255,0.5) 78%,rgba(255,255,255,0.8) 86%,transparent 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask-composite:exclude;
+  animation:beam-spin 4s linear infinite;
+}
+@keyframes beam-spin{to{--beam:360deg;}}
+
+/* ═══ AURORA ANIMATION ═══ */
+@keyframes aurora{
+  0%{transform:translate(0,0) scale(1);}
+  33%{transform:translate(12px,-10px) scale(1.03);}
+  66%{transform:translate(-8px,14px) scale(0.97);}
+  100%{transform:translate(8px,-5px) scale(1.01);}
+}
+.aurora{animation:aurora 10s ease-in-out infinite alternate;}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- ═══════════ SLIDE 1: DEEP NAVY ═══════════ -->
+<div class="slide active t-navy" id="s1">
+  <div class="glow-layer aurora"></div>
+  <div class="dot-grid"></div>
+  <div class="content" style="display:flex;flex-direction:column;gap:14px;height:100%;">
+    <div class="r" style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="tag">THEME 01 · 深海蓝</span>
+      <span class="anim-badge">动效 B → A</span>
+    </div>
+    <div class="r-blur" style="transition-delay:80ms;">
+      <h1>深海蓝<br><span>Deep Navy</span></h1>
+    </div>
+    <div class="r" style="transition-delay:160ms;">
+      <p>带蓝调的深色底，蓝紫渐变强调。适合 AI · 科技 · 数据类内容。有深度，有权威感，不冷漠。</p>
+    </div>
+    <div class="r" style="transition-delay:240ms;display:flex;gap:10px;">
+      <div class="card beam-card" style="flex:1;text-align:center;">
+        <div class="stat-num" data-counter="99.7">0</div>
+        <div class="stat-lbl" style="color:#8895A7;">准确率</div>
+      </div>
+      <div class="card beam-card" style="flex:1;text-align:center;">
+        <div class="stat-num" data-counter="2847" style="font-size:34px;">0</div>
+        <div class="stat-lbl" style="color:#8895A7;">已处理</div>
+      </div>
+    </div>
+    <div class="r" style="transition-delay:320ms;display:flex;gap:6px;align-items:center;margin-top:auto;">
+      <span style="width:20px;height:20px;border-radius:5px;background:#0C1120;border:1px solid rgba(255,255,255,0.15);display:inline-block;"></span>
+      <span style="width:20px;height:20px;border-radius:5px;background:#141B2D;display:inline-block;"></span>
+      <span style="width:20px;height:20px;border-radius:5px;background:#3A82FF;display:inline-block;"></span>
+      <span style="width:20px;height:20px;border-radius:5px;background:#7C3AED;display:inline-block;"></span>
+      <span style="font-size:10px;color:#4B5563;margin-left:4px;letter-spacing:0.05em;">Space Grotesk + Inter</span>
+    </div>
+  </div>
+  <div class="footer"><span>Tricia Notes</span><span>01 / 08</span></div>
+</div>
+
+<!-- ═══════════ SLIDE 2: DARK VIOLET ═══════════ -->
+<div class="slide t-violet" id="s2">
+  <div class="glow-layer aurora"></div>
+  <div class="content" style="display:flex;flex-direction:column;gap:14px;height:100%;">
+    <div class="r" style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="tag">THEME 02 · 暗紫星云</span>
+      <span class="anim-badge">动效 B</span>
+    </div>
+    <div class="r-blur" style="transition-delay:80ms;">
+      <h1>暗紫<br><span>Star Violet</span></h1>
+    </div>
+    <div class="r" style="transition-delay:160ms;">
+      <p>深邃紫调底色，薰衣草强调色。适合 AI 创意 · 内容创作 · 个人品牌。有神秘感，有未来感，适合做炸裂封面。</p>
+    </div>
+    <div class="r" style="transition-delay:240ms;display:flex;gap:10px;">
+      <div class="card" style="flex:1;text-align:center;">
+        <div class="stat-num" data-counter="85" style="font-size:40px;">0</div>
+        <div class="stat-lbl" style="color:#9B8FB8;">节省 Token</div>
+      </div>
+      <div class="card" style="flex:1;padding:14px;">
+        <div style="font-size:12px;font-weight:600;color:#C4B5FD;margin-bottom:6px;">适合场景</div>
+        <div style="font-size:11px;color:#9B8FB8;line-height:1.6;">AI 教育<br>创意类内容<br>个人品牌</div>
+      </div>
+    </div>
+    <div class="r" style="transition-delay:320ms;display:flex;gap:6px;align-items:center;margin-top:auto;">
+      <span style="width:20px;height:20px;border-radius:5px;background:#0F0A1A;border:1px solid rgba(255,255,255,0.1);display:inline-block;"></span>
+      <span style="width:20px;height:20px;border-radius:5px;background:#1A1128;display:inline-block;"></span>
+      <span style="width:20px;height:20px;border-radius:5px;background:#8B5CF6;display:inline-block;"></span>
+      <span style="width:20px;height:20px;border-radius:5px;background:#E879F9;display:inline-block;"></span>
+    </div>
+  </div>
+  <div class="footer"><span>Tricia Notes</span><span>02 / 08</span></div>
+</div>
+
+<!-- ═══════════ SLIDE 3: WARM BOLD ═══════════ -->
+<div class="slide t-bold" id="s3">
+  <div class="top-stripe"></div>
+  <div class="glow-layer"></div>
+  <div class="dot-grid"></div>
+  <div class="content" style="display:flex;flex-direction:column;gap:14px;height:100%;padding-top:32px;">
+    <div class="r" style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="tag">THEME 03 · 暖炭黄橙</span>
+      <span class="anim-badge">动效 A + B</span>
+    </div>
+    <div class="r-blur" style="transition-delay:80ms;">
+      <h1>暖炭<br><span style="font-style:normal;">Bold</span></h1>
+    </div>
+    <div class="r" style="transition-delay:160ms;">
+      <p>升级版的现有风格。黑底黄橙，Archivo Black 大字，干货内容首选。视觉冲击最强，适合数据和对比类。</p>
+    </div>
+    <div class="r" style="transition-delay:240ms;display:flex;gap:10px;">
+      <div class="card" style="flex:1;background:#FFD600;border-color:#FFD600;text-align:center;">
+        <div class="stat-num" data-counter="85" style="color:#111;font-size:40px;">0</div>
+        <div class="stat-lbl" style="color:#555;">省成本%</div>
+      </div>
+      <div class="card" style="flex:1;text-align:center;">
+        <div class="stat-num" data-counter="41" style="color:#FF5F1F;font-size:40px;">0</div>
+        <div class="stat-lbl">性能提升%</div>
+      </div>
+    </div>
+    <div class="r" style="transition-delay:320ms;display:flex;gap:6px;align-items:center;margin-top:auto;">
+      <span style="width:20px;height:20px;border-radius:5px;background:#111;border:1px solid #333;display:inline-block;"></span>
+      <span style="width:20px;height:20px;border-radius:5px;background:#FFD600;display:inline-block;"></span>
+      <span style="width:20px;height:20px;border-radius:5px;background:#FF5F1F;display:inline-block;"></span>
+      <span style="font-size:10px;color:#444;margin-left:4px;letter-spacing:0.05em;">Archivo Black + Space Grotesk</span>
+    </div>
+  </div>
+  <div class="footer"><span>Tricia Notes</span><span>03 / 08</span></div>
+</div>
+
+<!-- ═══════════ SLIDE 4: MINT DARK ═══════════ -->
+<div class="slide t-mint" id="s4">
+  <div class="glow-layer aurora"></div>
+  <div class="dot-grid"></div>
+  <div class="content" style="display:flex;flex-direction:column;gap:14px;height:100%;">
+    <div class="r" style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="tag">THEME 04 · 薄荷深绿</span>
+      <span class="anim-badge">动效 A</span>
+    </div>
+    <div class="r-blur" style="transition-delay:80ms;">
+      <h1>薄荷<br><span>Mint Dark</span></h1>
+    </div>
+    <div class="r" style="transition-delay:160ms;">
+      <p>深绿底，清爽薄荷强调色。成长 · 效率 · 健康赛道的首选。干净不刺激，有清醒感，适合干货型内容。</p>
+    </div>
+    <div class="r" style="transition-delay:240ms;">
+      <div class="card">
+        <div style="display:flex;gap:16px;align-items:center;">
+          <div>
+            <div class="stat-num" data-counter="3" style="font-size:48px;">0</div>
+            <div class="stat-lbl" style="color:rgba(110,231,183,0.5);">分钟学会</div>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:12px;font-weight:600;color:#34D399;margin-bottom:8px;">适合内容</div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(110,231,183,0.7);">
+                <span style="width:6px;height:6px;border-radius:50%;background:#34D399;"></span>成长记录
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(110,231,183,0.7);">
+                <span style="width:6px;height:6px;border-radius:50%;background:#34D399;"></span>学习方法
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(110,231,183,0.7);">
+                <span style="width:6px;height:6px;border-radius:50%;background:#34D399;"></span>效率工具
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="r" style="transition-delay:320ms;display:flex;gap:6px;align-items:center;margin-top:auto;">
+      <span style="width:20px;height:20px;border-radius:5px;background:#091510;border:1px solid rgba(52,211,153,0.15);display:inline-block;"></span>
+      <span style="width:20px;height:20px;border-radius:5px;background:#0D2218;display:inline-block;"></span>
+      <span style="width:20px;height:20px;border-radius:5px;background:#34D399;display:inline-block;"></span>
+      <span style="width:20px;height:20px;border-radius:5px;background:#6EE7B7;display:inline-block;"></span>
+    </div>
+  </div>
+  <div class="footer"><span>Tricia Notes</span><span>04 / 08</span></div>
+</div>
+
+<!-- ═══════════ SLIDE 5: MISTY PURPLE ═══════════ -->
+<div class="slide t-misty" id="s5">
+  <div class="glow-layer aurora"></div>
+  <div class="content" style="display:flex;flex-direction:column;gap:14px;height:100%;">
+    <div class="r" style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="tag">THEME 05 · 雾霾淡紫</span>
+      <span class="anim-badge">动效 A</span>
+    </div>
+    <div class="r-blur" style="transition-delay:80ms;">
+      <h1 style="font-family:'Manrope',sans-serif;font-weight:800;">雾霾<br><span>Misty</span></h1>
+    </div>
+    <div class="r" style="transition-delay:160ms;">
+      <p>带紫调的中性暗色，低饱和紫色强调。时尚感强，适合 lifestyle · 设计 · 审美类内容。看着像杂志。</p>
+    </div>
+    <div class="r" style="transition-delay:240ms;display:flex;gap:8px;">
+      <div class="card" style="flex:1;backdrop-filter:blur(12px);">
+        <div style="font-size:11px;color:#9B93BE;margin-bottom:8px;letter-spacing:0.05em;text-transform:uppercase;">色彩情绪</div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;">
+            <span style="color:#C4B5FD;">安静</span><span style="color:#9B93BE;">████████░░</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;">
+            <span style="color:#C4B5FD;">高级</span><span style="color:#9B93BE;">█████████░</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;">
+            <span style="color:#C4B5FD;">时尚</span><span style="color:#9B93BE;">██████████</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="r" style="transition-delay:320ms;margin-top:auto;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <span style="background:rgba(167,139,250,0.12);color:#C4B5FD;border:1px solid rgba(167,139,250,0.18);font-size:10px;font-weight:600;padding:4px 10px;border-radius:100px;letter-spacing:0.05em;">设计</span>
+        <span style="background:rgba(167,139,250,0.12);color:#C4B5FD;border:1px solid rgba(167,139,250,0.18);font-size:10px;font-weight:600;padding:4px 10px;border-radius:100px;letter-spacing:0.05em;">审美</span>
+        <span style="background:rgba(167,139,250,0.12);color:#C4B5FD;border:1px solid rgba(167,139,250,0.18);font-size:10px;font-weight:600;padding:4px 10px;border-radius:100px;letter-spacing:0.05em;">Lifestyle</span>
+        <span style="background:rgba(167,139,250,0.12);color:#C4B5FD;border:1px solid rgba(167,139,250,0.18);font-size:10px;font-weight:600;padding:4px 10px;border-radius:100px;letter-spacing:0.05em;">小红书</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Tricia Notes</span><span>05 / 08</span></div>
+</div>
+
+<!-- ═══════════ SLIDE 6: ROSE CORAL ═══════════ -->
+<div class="slide t-rose" id="s6">
+  <div class="glow-layer aurora"></div>
+  <div class="content" style="display:flex;flex-direction:column;gap:14px;height:100%;">
+    <div class="r" style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="tag">THEME 06 · 深玫珊瑚</span>
+      <span class="anim-badge">动效 B + A</span>
+    </div>
+    <div class="r-blur" style="transition-delay:80ms;">
+      <h1>深玫<br><span>Rose Dark</span></h1>
+    </div>
+    <div class="r" style="transition-delay:160ms;">
+      <p>玫瑰红到珊瑚橙的暗调渐变。热情但不聒噪，适合职场 · 成长 · 商业故事类内容。有力量感。</p>
+    </div>
+    <div class="r" style="transition-delay:240ms;display:flex;gap:10px;">
+      <div class="card beam-card" style="flex:1;text-align:center;">
+        <div class="stat-num" data-counter="10" style="font-size:40px;">0</div>
+        <div class="stat-lbl" style="color:#9E7B88;">倍增长</div>
+      </div>
+      <div class="card" style="flex:1;padding:14px;">
+        <div style="font-size:11px;color:#FB7185;font-weight:600;margin-bottom:8px;letter-spacing:0.05em;text-transform:uppercase;">最佳用途</div>
+        <div style="font-size:12px;color:#9E7B88;line-height:1.7;">职场故事<br>商业洞察<br>个人成长</div>
+      </div>
+    </div>
+    <div class="r" style="transition-delay:320ms;display:flex;gap:6px;align-items:center;margin-top:auto;">
+      <span style="width:20px;height:20px;border-radius:5px;background:#180E13;border:1px solid rgba(244,63,94,0.15);display:inline-block;"></span>
+      <span style="width:20px;height:20px;border-radius:5px;background:#F43F5E;display:inline-block;"></span>
+      <span style="width:20px;height:20px;border-radius:5px;background:#FB923C;display:inline-block;"></span>
+      <span style="width:20px;height:20px;border-radius:5px;background:#FB7185;display:inline-block;"></span>
+    </div>
+  </div>
+  <div class="footer"><span>Tricia Notes</span><span>06 / 08</span></div>
+</div>
+
+<!-- ═══════════ SLIDE 7: SAGE GRAY ═══════════ -->
+<div class="slide t-sage" id="s7">
+  <div class="glow-layer"></div>
+  <div class="dot-grid"></div>
+  <div class="content" style="display:flex;flex-direction:column;gap:14px;height:100%;">
+    <div class="r" style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="tag">THEME 07 · 莫兰迪灰绿</span>
+      <span class="anim-badge">动效 A</span>
+    </div>
+    <div class="r-blur" style="transition-delay:80ms;">
+      <h1>莫兰迪<br><span>Sage Gray</span></h1>
+    </div>
+    <div class="r" style="transition-delay:160ms;">
+      <p>低饱和灰绿，Manrope 字体，线格背景。极简高端感，适合知识付费 · 设计 · 慢生活类内容。</p>
+    </div>
+    <div class="r" style="transition-delay:240ms;">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <span style="font-size:12px;font-weight:600;color:#7FBFAA;letter-spacing:0.05em;text-transform:uppercase;">设计原则</span>
+          <span style="font-size:10px;color:#4B5563;">Sage Gray</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="height:1px;background:rgba(255,255,255,0.05);"></div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span style="width:6px;height:6px;border-radius:50%;background:#7FBFAA;flex-shrink:0;"></span>
+            <span style="font-size:12px;color:#7A909A;">克制 · 不超过 2 个强调色</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span style="width:6px;height:6px;border-radius:50%;background:#7FBFAA;flex-shrink:0;"></span>
+            <span style="font-size:12px;color:#7A909A;">间距 · 4px 基础网格系统</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span style="width:6px;height:6px;border-radius:50%;background:#7FBFAA;flex-shrink:0;"></span>
+            <span style="font-size:12px;color:#7A909A;">留白 · 内容占版面 ≤ 65%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="r" style="transition-delay:320ms;margin-top:auto;">
+      <div style="font-size:10px;color:#4B5563;letter-spacing:0.06em;text-transform:uppercase;">Manrope 800 + Inter 300</div>
+    </div>
+  </div>
+  <div class="footer"><span>Tricia Notes</span><span>07 / 08</span></div>
+</div>
+
+<!-- ═══════════ SLIDE 8: COLOR BLOCK ═══════════ -->
+<div class="slide t-block" id="s8">
+  <div class="color-block"></div>
+  <div class="content" style="display:flex;flex-direction:column;gap:14px;height:100%;position:relative;z-index:5;">
+    <div class="r" style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="tag">THEME 08 · 撞色海报</span>
+      <span class="anim-badge">动效 B</span>
+    </div>
+    <div class="r-blur" style="transition-delay:80ms;">
+      <h1 style="font-size:44px;">撞色<br><span>Color Block</span></h1>
+    </div>
+    <div class="r" style="transition-delay:160ms;">
+      <p>左暗右亮，色块分割布局。视觉最炸裂，适合封面 · 大话题首页 · 想要高传播的内容。</p>
+    </div>
+    <div class="r" style="transition-delay:240ms;display:flex;gap:10px;">
+      <div class="card" style="flex:1;text-align:center;">
+        <div class="stat-num" data-counter="100" style="font-size:40px;">0</div>
+        <div class="stat-lbl" style="color:rgba(255,255,255,0.4);">传播系数</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 4px;">
+        <div style="font-size:24px;font-weight:800;color:#FFD600;line-height:1;font-family:'Space Grotesk',sans-serif;">高</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px;">视觉冲击力</div>
+      </div>
+    </div>
+    <div class="r" style="transition-delay:320ms;margin-top:auto;">
+      <div style="display:flex;gap:6px;">
+        <span style="background:rgba(255,255,255,0.12);color:#fff;font-size:10px;font-weight:600;padding:4px 10px;border-radius:100px;letter-spacing:0.05em;border:1px solid rgba(255,255,255,0.15);">封面首选</span>
+        <span style="background:#FFD600;color:#111;font-size:10px;font-weight:700;padding:4px 10px;border-radius:100px;letter-spacing:0.05em;">高传播</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Tricia Notes</span><span>08 / 08</span></div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- NAV -->
+<div id="nav">
+  <span class="nav-arr" onclick="go(cur-1)">←</span>
+  <div id="dots"></div>
+  <span class="nav-arr" onclick="go(cur+1)">→</span>
+</div>
+
+<script>
+const slides=document.querySelectorAll('.slide');
+const total=slides.length;
+let cur=0;
+
+// Build dots
+const dotsEl=document.getElementById('dots');
+dotsEl.style.cssText='display:flex;gap:7px;';
+for(let i=0;i<total;i++){
+  const d=document.createElement('div');
+  d.className='nav-dot'+(i===0?' on':'');
+  d.onclick=()=>go(i);
+  dotsEl.appendChild(d);
+}
+
+function go(n){
+  if(n<0||n>=total)return;
+  // hide current
+  slides[cur].querySelectorAll('.r,.r-blur,.r-scale').forEach(e=>{
+    e.classList.remove('on');
+  });
+  slides[cur].classList.remove('active');
+  cur=n;
+  slides[cur].classList.add('active');
+  document.querySelectorAll('.nav-dot').forEach((d,i)=>d.classList.toggle('on',i===cur));
+  // reveal new slide
+  setTimeout(()=>revealSlide(slides[cur]),50);
+  animateSlide(slides[cur]);
+}
+
+function revealSlide(slide){
+  const els=[...slide.querySelectorAll('.r,.r-blur,.r-scale')];
+  els.forEach((el,i)=>setTimeout(()=>el.classList.add('on'), 40+i*80));
+}
+
+function animateSlide(slide){
+  slide.querySelectorAll('[data-counter]').forEach(el=>{
+    const target=parseFloat(el.dataset.counter);
+    const isFloat=String(target).includes('.');
+    const dur=isFloat?1500:2000;
+    animNum(el,0,target,dur,v=>isFloat?v.toFixed(1):Math.round(v).toLocaleString());
+  });
+}
+
+function animNum(el,from,to,dur,fmt){
+  const s=performance.now();
+  function tick(now){
+    const t=Math.min((now-s)/dur,1);
+    const e=1-Math.pow(1-t,4); // easeOutQuart
+    el.textContent=fmt(from+(to-from)*e);
+    if(t<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+// Init first slide
+setTimeout(()=>{revealSlide(slides[0]);animateSlide(slides[0]);},200);
+
+// Keyboard
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(cur+1);}
+  if(e.key==='ArrowLeft'){go(cur-1);}
+});
+document.querySelector('.deck').addEventListener('click',()=>go(cur+1));
+</script>
+</body>
+</html>

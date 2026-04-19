@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactions Library — Design Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  max-width:430px;
+  margin:0 auto;
+  font-family:'Inter', -apple-system, sans-serif;
+  background:#0A0A0A;
+  color:#E8E8E8;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:40px;
+}
+
+.top-bar {
+  height:3px;
+  background:linear-gradient(90deg, #635BFF, #5E6AD2, #00D4AA);
+}
+
+h1 {
+  font-size:28px; font-weight:600;
+  letter-spacing:-0.03em;
+  padding:28px 24px 8px;
+}
+h1 span { color:#5E6AD2; }
+
+.desc {
+  font-size:13px; color:#666; padding:0 24px 24px;
+  line-height:1.5;
+}
+
+.section {
+  padding:20px 24px;
+  border-top:1px solid #1A1A1A;
+}
+.section-title {
+  font-size:11px; font-weight:600; letter-spacing:0.1em;
+  text-transform:uppercase; color:#5E6AD2;
+  margin-bottom:16px;
+}
+.section-desc {
+  font-size:12px; color:#555; margin-bottom:12px;
+  font-family:'JetBrains Mono', monospace;
+}
+
+/* ═══════════════════════════════════════
+   1. NUMBER COUNTER
+   ═══════════════════════════════════════ */
+.counter-demo {
+  display:flex; gap:12px;
+}
+.counter-box {
+  flex:1; background:#111; border:1px solid #1F1F1F;
+  border-radius:8px; padding:16px; text-align:center;
+}
+.counter-value {
+  font-size:36px; font-weight:700; letter-spacing:-0.04em;
+  line-height:1;
+}
+.counter-label { font-size:11px; color:#555; margin-top:6px; }
+.counter-value.purple { color:#5E6AD2; }
+.counter-value.cyan { color:#00D4AA; }
+.counter-value.orange { color:#F59E0B; }
+
+/* ═══════════════════════════════════════
+   2. PROGRESS BAR
+   ═══════════════════════════════════════ */
+.progress-demo { display:flex; flex-direction:column; gap:12px; }
+.progress-row { }
+.progress-header {
+  display:flex; justify-content:space-between; margin-bottom:4px;
+  font-size:12px;
+}
+.progress-track {
+  height:6px; background:#1A1A1A; border-radius:3px; overflow:hidden;
+}
+.progress-fill {
+  height:100%; border-radius:3px; width:0%;
+  transition:width 1.5s cubic-bezier(0.4,0,0.2,1);
+}
+.pf-gradient { background:linear-gradient(90deg, #635BFF, #00D4AA); }
+.pf-purple { background:#5E6AD2; }
+.pf-green { background:#4ADE80; }
+.pf-orange { background:#F59E0B; }
+/* Striped variant */
+.pf-striped {
+  background:repeating-linear-gradient(
+    -45deg,
+    #5E6AD2,
+    #5E6AD2 6px,
+    #4F5BC0 6px,
+    #4F5BC0 12px
+  );
+  background-size:200% 100%;
+  animation:stripe-move 1s linear infinite;
+}
+@keyframes stripe-move {
+  0% { background-position:0 0; }
+  100% { background-position:24px 0; }
+}
+
+/* ═══════════════════════════════════════
+   3. CARD FLIP
+   ═══════════════════════════════════════ */
+.flip-container {
+  perspective:600px;
+  cursor:pointer;
+}
+.flip-card {
+  width:100%; height:140px;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.flip-card.flipped { transform:rotateY(180deg); }
+.flip-front, .flip-back {
+  position:absolute; inset:0;
+  backface-visibility:hidden;
+  border-radius:10px; padding:20px;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.flip-front {
+  background:#111; border:1px solid #1F1F1F;
+}
+.flip-back {
+  background:linear-gradient(135deg, #635BFF, #5E6AD2);
+  transform:rotateY(180deg);
+}
+.flip-hint {
+  font-size:10px; color:#555; margin-top:8px;
+}
+
+/* ═══════════════════════════════════════
+   4. TYPEWRITER
+   ═══════════════════════════════════════ */
+.typewriter-box {
+  background:#111; border:1px solid #1F1F1F;
+  border-radius:8px; padding:16px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:14px; color:#4ADE80;
+  min-height:60px;
+}
+.typewriter-cursor {
+  display:inline-block; width:2px; height:16px;
+  background:#4ADE80; vertical-align:text-bottom;
+  animation:blink 0.8s step-end infinite;
+  margin-left:2px;
+}
+@keyframes blink { 50% { opacity:0; } }
+
+/* ═══════════════════════════════════════
+   5. GRADIENT SHIFT
+   ═══════════════════════════════════════ */
+.gradient-box {
+  height:100px; border-radius:10px;
+  background:linear-gradient(135deg, #635BFF, #0A2540, #00D4AA);
+  background-size:400% 400%;
+  animation:gradient-shift 6s ease infinite;
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px; font-weight:600;
+}
+@keyframes gradient-shift {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+
+/* ═══════════════════════════════════════
+   6. STAGGERED CARDS
+   ═══════════════════════════════════════ */
+.stagger-grid { display:flex; gap:8px; }
+.stagger-card {
+  flex:1; background:#111; border:1px solid #1F1F1F;
+  border-radius:8px; padding:14px; text-align:center;
+  opacity:0; transform:translateY(16px) scale(0.95);
+  transition:all 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.stagger-card.on {
+  opacity:1; transform:none;
+}
+.stagger-card:hover {
+  border-color:#5E6AD2; transform:translateY(-4px);
+  box-shadow:0 8px 24px rgba(94,106,210,0.15);
+}
+.stagger-icon { font-size:24px; margin-bottom:8px; }
+.stagger-label { font-size:11px; color:#888; }
+
+/* ═══════════════════════════════════════
+   7. MAGNETIC HOVER
+   ═══════════════════════════════════════ */
+.magnetic-row { display:flex; gap:10px; justify-content:center; }
+.magnetic-btn {
+  padding:10px 20px; border-radius:8px;
+  background:#151515; border:1px solid #1F1F1F;
+  color:#E8E8E8; font-size:13px; font-weight:500;
+  cursor:pointer; transition:all 0.2s ease;
+  font-family:inherit;
+}
+.magnetic-btn:hover {
+  background:#5E6AD2; border-color:#5E6AD2; color:#FFF;
+  transform:scale(1.05);
+  box-shadow:0 4px 20px rgba(94,106,210,0.3);
+}
+
+/* ═══════════════════════════════════════
+   8. MORPHING NUMBER RING
+   ═══════════════════════════════════════ */
+.ring-container { display:flex; justify-content:center; gap:16px; }
+.ring-box { text-align:center; }
+.ring-svg { width:80px; height:80px; transform:rotate(-90deg); }
+.ring-bg { fill:none; stroke:#1A1A1A; stroke-width:4; }
+.ring-fill {
+  fill:none; stroke-width:4; stroke-linecap:round;
+  stroke-dasharray:226;
+  stroke-dashoffset:226;
+  transition:stroke-dashoffset 1.5s cubic-bezier(0.4,0,0.2,1);
+}
+.ring-value {
+  font-size:18px; font-weight:600; margin-top:-52px;
+  position:relative;
+}
+.ring-label { font-size:10px; color:#555; margin-top:6px; }
+
+/* ═══════════════════════════════════════
+   9. GLITCH TEXT
+   ═══════════════════════════════════════ */
+.glitch-text {
+  font-size:32px; font-weight:700; letter-spacing:-0.03em;
+  position:relative; text-align:center;
+  padding:20px;
+}
+.glitch-text::before, .glitch-text::after {
+  content:attr(data-text);
+  position:absolute; left:0; right:0; top:20px;
+}
+.glitch-text::before {
+  color:#FF3366; clip-path:inset(0 0 65% 0);
+  animation:glitch-top 2.5s step-end infinite;
+}
+.glitch-text::after {
+  color:#00D4AA; clip-path:inset(65% 0 0 0);
+  animation:glitch-bottom 2.5s step-end infinite;
+}
+@keyframes glitch-top {
+  0%,100% { transform:translate(0); }
+  20% { transform:translate(-2px, 2px); }
+  40% { transform:translate(2px, -1px); }
+  60% { transform:translate(-1px, 1px); }
+}
+@keyframes glitch-bottom {
+  0%,100% { transform:translate(0); }
+  20% { transform:translate(2px, -2px); }
+  40% { transform:translate(-2px, 1px); }
+  60% { transform:translate(1px, -1px); }
+}
+
+/* ═══════════════════════════════════════
+   10. SLIDING COMPARISON
+   ═══════════════════════════════════════ */
+.compare-container {
+  display:flex; border-radius:8px; overflow:hidden;
+  border:1px solid #1F1F1F;
+}
+.compare-side {
+  flex:1; padding:16px;
+  transition:flex 0.4s ease;
+}
+.compare-side:hover { flex:1.5; }
+.compare-before { background:#1A0A0A; border-right:1px solid #333; }
+.compare-after { background:#0A1A0A; }
+.compare-label {
+  font-size:10px; font-weight:600; letter-spacing:0.08em;
+  text-transform:uppercase; margin-bottom:8px;
+}
+.compare-item {
+  font-size:12px; line-height:2; color:#888;
+}
+.compare-item.bad { text-decoration:line-through; color:#EF4444; opacity:0.6; }
+.compare-item.good { color:#4ADE80; }
+
+/* ═══════════════════════════════════════
+   TRIGGER BUTTON
+   ═══════════════════════════════════════ */
+.trigger-btn {
+  display:inline-flex; align-items:center; gap:6px;
+  margin-top:12px; padding:6px 12px;
+  background:#151515; border:1px solid #2A2A2A;
+  border-radius:6px; color:#5E6AD2;
+  font-size:11px; font-weight:500; font-family:inherit;
+  cursor:pointer; transition:all 0.15s;
+}
+.trigger-btn:hover { background:#1A1A1A; border-color:#5E6AD2; }
+
+.code-hint {
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px; color:#444; margin-top:8px;
+  padding:6px 10px; background:#0D0D0D;
+  border-radius:4px; border:1px solid #1A1A1A;
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<h1>Interactions <span>Library</span></h1>
+<div class="desc">10 个可复用交互动效组件，点击各区域的按钮触发演示。<br>适用于所有风格系统。</div>
+
+<!-- 1. NUMBER COUNTER -->
+<div class="section">
+  <div class="section-title">01 — Number Counter</div>
+  <div class="section-desc">animateNumber(el, from, to, duration, format)</div>
+  <div class="counter-demo">
+    <div class="counter-box">
+      <div class="counter-value purple" id="c1">0</div>
+      <div class="counter-label">Issues Closed</div>
+    </div>
+    <div class="counter-box">
+      <div class="counter-value cyan" id="c2">$0</div>
+      <div class="counter-label">Revenue</div>
+    </div>
+    <div class="counter-box">
+      <div class="counter-value orange" id="c3">0%</div>
+      <div class="counter-label">Accuracy</div>
+    </div>
+  </div>
+  <button class="trigger-btn" onclick="runCounters()">▶ Run Counters</button>
+  <div class="code-hint">counter(el, 0, 2847, 1500, v => Math.round(v).toLocaleString())</div>
+</div>
+
+<!-- 2. PROGRESS BAR -->
+<div class="section">
+  <div class="section-title">02 — Progress Bar</div>
+  <div class="section-desc">4 variants: gradient / solid / green / striped-animated</div>
+  <div class="progress-demo">
+    <div class="progress-row">
+      <div class="progress-header"><span style="color:#888;">Gradient</span><span style="color:#5E6AD2;">87%</span></div>
+      <div class="progress-track"><div class="progress-fill pf-gradient" id="pf1" data-target="87"></div></div>
+    </div>
+    <div class="progress-row">
+      <div class="progress-header"><span style="color:#888;">Purple</span><span style="color:#5E6AD2;">65%</span></div>
+      <div class="progress-track"><div class="progress-fill pf-purple" id="pf2" data-target="65"></div></div>
+    </div>
+    <div class="progress-row">
+      <div class="progress-header"><span style="color:#888;">Green</span><span style="color:#4ADE80;">92%</span></div>
+      <div class="progress-track"><div class="progress-fill pf-green" id="pf3" data-target="92"></div></div>
+    </div>
+    <div class="progress-row">
+      <div class="progress-header"><span style="color:#888;">Striped (animated)</span><span style="color:#5E6AD2;">Loading...</span></div>
+      <div class="progress-track"><div class="progress-fill pf-striped" id="pf4" data-target="73"></div></div>
+    </div>
+  </div>
+  <button class="trigger-btn" onclick="runProgress()">▶ Fill Bars</button>
+</div>
+
+<!-- 3. CARD FLIP -->
+<div class="section">
+  <div class="section-title">03 — Card Flip (3D)</div>
+  <div class="section-desc">perspective:600px + rotateY(180deg)</div>
+  <div class="flip-container" onclick="this.querySelector('.flip-card').classList.toggle('flipped')">
+    <div class="flip-card">
+      <div class="flip-front">
+        <div style="font-size:16px;font-weight:600;">Token 成本对比</div>
+        <div style="font-size:13px;color:#888;margin-top:4px;">点击翻转查看答案</div>
+        <div class="flip-hint">← Click to flip</div>
+      </div>
+      <div class="flip-back">
+        <div style="font-size:32px;font-weight:700;">-85%</div>
+        <div style="font-size:14px;opacity:0.8;margin-top:4px;">Advisor 策略省下的成本</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. TYPEWRITER -->
+<div class="section">
+  <div class="section-title">04 — Typewriter Effect</div>
+  <div class="section-desc">char-by-char with cursor blink</div>
+  <div class="typewriter-box">
+    <span id="typewriter-text"></span><span class="typewriter-cursor"></span>
+  </div>
+  <button class="trigger-btn" onclick="runTypewriter()">▶ Start Typing</button>
+</div>
+
+<!-- 5. GRADIENT SHIFT -->
+<div class="section">
+  <div class="section-title">05 — Gradient Shift (Auto)</div>
+  <div class="section-desc">background-size:400% + animation:6s infinite</div>
+  <div class="gradient-box">
+    ✦ Living Background
+  </div>
+</div>
+
+<!-- 6. STAGGERED CARDS -->
+<div class="section">
+  <div class="section-title">06 — Staggered Entry</div>
+  <div class="section-desc">translateY(16px) + scale(0.95) with delay per card</div>
+  <div class="stagger-grid" id="stagger-grid">
+    <div class="stagger-card" style="transition-delay:0s;">
+      <div class="stagger-icon">🎨</div>
+      <div style="font-size:13px;font-weight:500;">Design</div>
+      <div class="stagger-label">Stripe</div>
+    </div>
+    <div class="stagger-card" style="transition-delay:0.1s;">
+      <div class="stagger-icon">⚡</div>
+      <div style="font-size:13px;font-weight:500;">Ship</div>
+      <div class="stagger-label">Linear</div>
+    </div>
+    <div class="stagger-card" style="transition-delay:0.2s;">
+      <div class="stagger-icon">🔥</div>
+      <div style="font-size:13px;font-weight:500;">Scale</div>
+      <div class="stagger-label">Bold</div>
+    </div>
+    <div class="stagger-card" style="transition-delay:0.3s;">
+      <div class="stagger-icon">📐</div>
+      <div style="font-size:13px;font-weight:500;">Refine</div>
+      <div class="stagger-label">Clean</div>
+    </div>
+  </div>
+  <button class="trigger-btn" onclick="runStagger()">▶ Stagger In</button>
+</div>
+
+<!-- 7. MAGNETIC HOVER -->
+<div class="section">
+  <div class="section-title">07 — Hover Effects</div>
+  <div class="section-desc">scale(1.05) + glow shadow on hover</div>
+  <div class="magnetic-row">
+    <button class="magnetic-btn">Primary</button>
+    <button class="magnetic-btn" style="--hover-color:#00D4AA;">Secondary</button>
+    <button class="magnetic-btn" style="--hover-color:#F59E0B;">Accent</button>
+  </div>
+</div>
+
+<!-- 8. RING CHART -->
+<div class="section">
+  <div class="section-title">08 — Ring / Donut Chart</div>
+  <div class="section-desc">SVG circle + stroke-dashoffset animation</div>
+  <div class="ring-container">
+    <div class="ring-box">
+      <svg class="ring-svg" viewBox="0 0 80 80">
+        <circle class="ring-bg" cx="40" cy="40" r="36"/>
+        <circle class="ring-fill" id="ring1" cx="40" cy="40" r="36" stroke="#5E6AD2" style="stroke-dashoffset:226;"/>
+      </svg>
+      <div class="ring-value purple" id="rv1">0%</div>
+      <div class="ring-label">Completion</div>
+    </div>
+    <div class="ring-box">
+      <svg class="ring-svg" viewBox="0 0 80 80">
+        <circle class="ring-bg" cx="40" cy="40" r="36"/>
+        <circle class="ring-fill" id="ring2" cx="40" cy="40" r="36" stroke="#00D4AA" style="stroke-dashoffset:226;"/>
+      </svg>
+      <div class="ring-value cyan" id="rv2">0%</div>
+      <div class="ring-label">Accuracy</div>
+    </div>
+    <div class="ring-box">
+      <svg class="ring-svg" viewBox="0 0 80 80">
+        <circle class="ring-bg" cx="40" cy="40" r="36"/>
+        <circle class="ring-fill" id="ring3" cx="40" cy="40" r="36" stroke="#F59E0B" style="stroke-dashoffset:226;"/>
+      </svg>
+      <div class="ring-value orange" id="rv3">0%</div>
+      <div class="ring-label">Budget</div>
+    </div>
+  </div>
+  <button class="trigger-btn" onclick="runRings()">▶ Animate Rings</button>
+</div>
+
+<!-- 9. GLITCH TEXT -->
+<div class="section">
+  <div class="section-title">09 — Glitch Text (Auto)</div>
+  <div class="section-desc">clip-path + pseudo-element offset animation</div>
+  <div class="glitch-text" data-text="DESIGN.SYSTEM">DESIGN.SYSTEM</div>
+</div>
+
+<!-- 10. SLIDE COMPARISON -->
+<div class="section">
+  <div class="section-title">10 — Hover Comparison</div>
+  <div class="section-desc">flex:1 → flex:1.5 on hover, smooth expand</div>
+  <div class="compare-container">
+    <div class="compare-side compare-before">
+      <div class="compare-label" style="color:#EF4444;">Before</div>
+      <div class="compare-item bad">硬编码颜色值</div>
+      <div class="compare-item bad">无动画过渡</div>
+      <div class="compare-item bad">单一设计风格</div>
+      <div class="compare-item bad">手动截图</div>
+    </div>
+    <div class="compare-side compare-after">
+      <div class="compare-label" style="color:#4ADE80;">After</div>
+      <div class="compare-item good">5 套设计系统</div>
+      <div class="compare-item good">10+ 交互组件</div>
+      <div class="compare-item good">一键切换风格</div>
+      <div class="compare-item good">自动化流水线</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══ SHARED: Number Counter ═══ */
+function animateNumber(el, from, to, dur, fmt){
+  const start=performance.now();
+  function tick(now){
+    const t=Math.min((now-start)/dur,1);
+    const ease=1-Math.pow(1-t,3); // easeOutCubic
+    el.textContent=fmt(from+(to-from)*ease);
+    if(t<1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ═══ 1. Counters ═══ */
+function runCounters(){
+  animateNumber(document.getElementById('c1'),0,2847,1500,v=>Math.round(v).toLocaleString());
+  animateNumber(document.getElementById('c2'),0,284500,1800,v=>'$'+Math.round(v).toLocaleString());
+  animateNumber(document.getElementById('c3'),0,99.7,1200,v=>v.toFixed(1)+'%');
+}
+
+/* ═══ 2. Progress Bars ═══ */
+function runProgress(){
+  document.querySelectorAll('.progress-fill').forEach(p=>{
+    p.style.width='0%';
+    setTimeout(()=>{ p.style.width=p.dataset.target+'%'; },50);
+  });
+}
+
+/* ═══ 4. Typewriter ═══ */
+function runTypewriter(){
+  const el=document.getElementById('typewriter-text');
+  const text='const style = await designLibrary.load("stripe");\nawait slides.applyTheme(style);';
+  el.textContent='';
+  let i=0;
+  function type(){
+    if(i<text.length){
+      el.textContent+=text[i]; i++;
+      setTimeout(type, text[i-1]==='\n'?300:40+Math.random()*30);
+    }
+  }
+  type();
+}
+
+/* ═══ 6. Stagger ═══ */
+function runStagger(){
+  const cards=document.querySelectorAll('#stagger-grid .stagger-card');
+  cards.forEach(c=>c.classList.remove('on'));
+  setTimeout(()=>{
+    cards.forEach(c=>c.classList.add('on'));
+  },50);
+}
+
+/* ═══ 8. Rings ═══ */
+function runRings(){
+  const data=[
+    {ring:'ring1',val:'rv1',pct:78},
+    {ring:'ring2',val:'rv2',pct:95},
+    {ring:'ring3',val:'rv3',pct:42}
+  ];
+  data.forEach(d=>{
+    const circ=document.getElementById(d.ring);
+    const valEl=document.getElementById(d.val);
+    const circumference=226; // 2*PI*36
+    const offset=circumference*(1-d.pct/100);
+    circ.style.strokeDashoffset=offset;
+    animateNumber(valEl,0,d.pct,1500,v=>Math.round(v)+'%');
+  });
+}
+
+/* ═══ Auto-run on scroll (IntersectionObserver) ═══ */
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      if(id==='stagger-grid'){
+        const cards=e.target.querySelectorAll('.stagger-card');
+        cards.forEach(c=>c.classList.add('on'));
+      }
+    }
+  });
+},{threshold:0.5});
+
+document.querySelectorAll('#stagger-grid').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

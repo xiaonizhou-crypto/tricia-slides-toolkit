@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>插图 & Emoji 素材库 — Tricia Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#080C18;
+  color:#E8EDF5;
+  font-family:'Inter',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:60px;
+}
+
+/* ═══ GRAIN ═══ */
+body::after{
+  content:"";position:fixed;inset:-50%;width:200%;height:200%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+  background-size:182px;opacity:0.04;pointer-events:none;z-index:0;
+}
+
+.content-wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:40px 24px 0;}
+
+/* ═══ HEADER ═══ */
+.page-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:32px;font-weight:700;letter-spacing:-0.03em;
+  background:linear-gradient(135deg,#3A82FF,#7C3AED);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:8px;
+}
+.page-sub{font-size:14px;color:#6B7A99;margin-bottom:40px;line-height:1.5;}
+
+/* ═══ SECTIONS ═══ */
+.section{margin-bottom:48px;}
+.section-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:#3A82FF;margin-bottom:20px;
+  display:flex;align-items:center;gap:8px;
+}
+.section-title::after{content:"";flex:1;height:1px;background:rgba(58,130,255,0.15);}
+
+/* ═══ GRIDS ═══ */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+.grid-6{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+
+/* ═══ EMOJI CARDS ═══ */
+.emoji-card{
+  background:#0E1628;border:1px solid rgba(255,255,255,0.06);
+  border-radius:12px;padding:20px 12px;
+  text-align:center;cursor:pointer;
+  transition:all 0.25s cubic-bezier(0.16,1,0.3,1);
+}
+.emoji-card:hover{
+  border-color:rgba(58,130,255,0.3);
+  background:#131E35;
+  transform:translateY(-3px);
+}
+.emoji-big{
+  font-size:48px;line-height:1;margin-bottom:8px;display:block;
+  transition:transform 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+.emoji-card:hover .emoji-big{transform:scale(1.2);}
+.emoji-label{font-size:10px;color:#4B5A78;letter-spacing:0.05em;font-family:'JetBrains Mono',monospace;}
+
+/* ═══ EMOJI ANIMATIONS ═══ */
+@keyframes emoji-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+@keyframes emoji-spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+@keyframes emoji-pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.15);}}
+@keyframes emoji-shake{0%,100%{transform:rotate(0);}25%{transform:rotate(-8deg);}75%{transform:rotate(8deg);}}
+@keyframes emoji-bounce{0%,100%{transform:translateY(0);animation-timing-function:cubic-bezier(0.215,0.61,0.355,1);}50%{transform:translateY(-12px);animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);}}
+
+.anim-float{animation:emoji-float 3s ease-in-out infinite;}
+.anim-pulse{animation:emoji-pulse 2s ease-in-out infinite;}
+.anim-spin{animation:emoji-spin 4s linear infinite;}
+.anim-shake{animation:emoji-shake 0.5s ease-in-out infinite;}
+.anim-bounce{animation:emoji-bounce 1.2s ease infinite;}
+
+.anim-card{
+  background:#0E1628;border:1px solid rgba(255,255,255,0.06);
+  border-radius:12px;padding:16px 12px;text-align:center;
+  transition:border-color 0.25s;
+}
+.anim-card:hover{border-color:rgba(124,58,237,0.3);}
+.anim-name{font-size:10px;color:#4B5A78;margin-top:8px;font-family:'JetBrains Mono',monospace;}
+
+/* ═══ SVG ICON CARDS ═══ */
+.icon-card{
+  background:#0E1628;border:1px solid rgba(255,255,255,0.06);
+  border-radius:10px;padding:16px 10px;text-align:center;cursor:pointer;
+  transition:all 0.25s cubic-bezier(0.16,1,0.3,1);
+}
+.icon-card:hover{border-color:rgba(58,130,255,0.35);background:#131E35;transform:translateY(-2px);}
+.icon-card svg{transition:all 0.3s cubic-bezier(0.16,1,0.3,1);}
+.icon-card:hover svg{transform:scale(1.15);}
+.icon-label{font-size:9px;color:#4B5A78;margin-top:7px;letter-spacing:0.04em;font-family:'JetBrains Mono',monospace;}
+
+/* ═══ CSS SHAPE CARDS ═══ */
+.shape-card{
+  background:#0E1628;border:1px solid rgba(255,255,255,0.06);
+  border-radius:12px;padding:24px 16px;text-align:center;cursor:pointer;
+  transition:all 0.3s cubic-bezier(0.16,1,0.3,1);
+  min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+}
+.shape-card:hover{border-color:rgba(58,130,255,0.25);transform:translateY(-2px);}
+.shape-label{font-size:10px;color:#4B5A78;letter-spacing:0.05em;}
+
+/* ═══ SLIDE PREVIEW ═══ */
+.slide-preview{
+  background:#0C1120;border:1px solid rgba(255,255,255,0.07);
+  border-radius:14px;overflow:hidden;
+  width:215px;height:270px;
+  position:relative;flex-shrink:0;
+}
+.sp-grain{
+  position:absolute;inset:-50%;width:200%;height:200%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+  background-size:120px;opacity:0.06;pointer-events:none;z-index:10;
+}
+.sp-glow{
+  position:absolute;inset:0;z-index:1;
+  background:radial-gradient(ellipse 80% 60% at 30% 30%,rgba(58,130,255,0.12),transparent 65%);
+}
+.sp-content{position:relative;z-index:5;padding:18px 16px;}
+
+/* ═══ CODE SNIPPET ═══ */
+.code-block{
+  background:#070B14;border:1px solid rgba(255,255,255,0.06);
+  border-radius:8px;padding:16px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  line-height:1.7;color:#6B9EDE;
+  overflow-x:auto;
+}
+.code-block .c-tag{color:#7C3AED;}
+.code-block .c-cls{color:#3A82FF;}
+.code-block .c-str{color:#34D399;}
+.code-block .c-cmt{color:#3A4A5E;}
+
+/* ═══ COMBO EXAMPLES ═══ */
+.combo-card{
+  background:#0E1628;border:1px solid rgba(255,255,255,0.06);
+  border-radius:14px;padding:20px;
+  transition:all 0.25s;
+}
+.combo-card:hover{border-color:rgba(58,130,255,0.2);}
+
+/* ═══ COPY BUTTON ═══ */
+.copy-btn{
+  font-size:9px;letter-spacing:0.06em;text-transform:uppercase;
+  color:#3A82FF;background:rgba(58,130,255,0.1);
+  border:1px solid rgba(58,130,255,0.2);border-radius:4px;
+  padding:2px 7px;cursor:pointer;font-family:'JetBrains Mono',monospace;
+  float:right;margin-top:-2px;transition:all 0.15s;
+}
+.copy-btn:hover{background:rgba(58,130,255,0.2);}
+</style>
+</head>
+<body>
+<div class="content-wrap">
+
+<div class="page-title">插图 & Emoji 素材库</div>
+<div class="page-sub">适配 8 套主题的视觉元素库 — 点击任意元素预览效果，复制代码直接用<br>
+每个元素都是纯 CSS/SVG/Unicode，无外部依赖，可直接嵌入 HTML slide</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 1: EMOJI 大字系统
+═══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-title">01 — Emoji 大字系统（用作视觉锚点）</div>
+
+  <p style="font-size:13px;color:#6B7A99;margin-bottom:16px;line-height:1.6;">
+    用 60-80px 的 emoji 代替插图，配合入场动画，比图片更轻、更有感情、手机上渲染完美。
+    <span style="color:#3A82FF;font-weight:500;">每页最多 1 个大 emoji，放在标题旁边或页面上方。</span>
+  </p>
+
+  <!-- AI/Tech 类 -->
+  <div style="margin-bottom:12px;font-size:11px;color:#4B5A78;letter-spacing:0.06em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;">AI · 科技</div>
+  <div class="grid-6" style="margin-bottom:20px;">
+    <div class="emoji-card"><span class="emoji-big">🤖</span><div class="emoji-label">AI机器人</div></div>
+    <div class="emoji-card"><span class="emoji-big">🧠</span><div class="emoji-label">大脑/思考</div></div>
+    <div class="emoji-card"><span class="emoji-big">⚡</span><div class="emoji-label">高效/速度</div></div>
+    <div class="emoji-card"><span class="emoji-big">🔮</span><div class="emoji-label">预测/未来</div></div>
+    <div class="emoji-card"><span class="emoji-big">💡</span><div class="emoji-label">洞察/灵感</div></div>
+    <div class="emoji-card"><span class="emoji-big">🚀</span><div class="emoji-label">成长/发布</div></div>
+    <div class="emoji-card"><span class="emoji-big">🎯</span><div class="emoji-label">目标/精准</div></div>
+    <div class="emoji-card"><span class="emoji-big">📊</span><div class="emoji-label">数据/分析</div></div>
+    <div class="emoji-card"><span class="emoji-big">🔑</span><div class="emoji-label">关键/解锁</div></div>
+    <div class="emoji-card"><span class="emoji-big">💎</span><div class="emoji-label">高价值</div></div>
+    <div class="emoji-card"><span class="emoji-big">🛸</span><div class="emoji-label">前沿科技</div></div>
+    <div class="emoji-card"><span class="emoji-big">🌊</span><div class="emoji-label">趋势/浪潮</div></div>
+  </div>
+
+  <!-- 职场/成长类 -->
+  <div style="margin-bottom:12px;font-size:11px;color:#4B5A78;letter-spacing:0.06em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;">职场 · 成长</div>
+  <div class="grid-6" style="margin-bottom:20px;">
+    <div class="emoji-card"><span class="emoji-big">💰</span><div class="emoji-label">省钱/赚钱</div></div>
+    <div class="emoji-card"><span class="emoji-big">📈</span><div class="emoji-label">增长</div></div>
+    <div class="emoji-card"><span class="emoji-big">🏆</span><div class="emoji-label">最佳/获奖</div></div>
+    <div class="emoji-card"><span class="emoji-big">⏰</span><div class="emoji-label">时间/效率</div></div>
+    <div class="emoji-card"><span class="emoji-big">🔥</span><div class="emoji-label">热门/爆火</div></div>
+    <div class="emoji-card"><span class="emoji-big">💪</span><div class="emoji-label">努力/强大</div></div>
+    <div class="emoji-card"><span class="emoji-big">🎉</span><div class="emoji-label">庆祝/成就</div></div>
+    <div class="emoji-card"><span class="emoji-big">👀</span><div class="emoji-label">关注/发现</div></div>
+    <div class="emoji-card"><span class="emoji-big">🎪</span><div class="emoji-label">有趣/特别</div></div>
+    <div class="emoji-card"><span class="emoji-big">📌</span><div class="emoji-label">重点/标注</div></div>
+    <div class="emoji-card"><span class="emoji-big">✨</span><div class="emoji-label">亮点/神奇</div></div>
+    <div class="emoji-card"><span class="emoji-big">🧩</span><div class="emoji-label">拼图/解法</div></div>
+  </div>
+
+  <!-- Emoji 动画效果展示 -->
+  <div style="margin-bottom:12px;font-size:11px;color:#4B5A78;letter-spacing:0.06em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;">Emoji 动画变体</div>
+  <div class="grid-5">
+    <div class="anim-card">
+      <span style="font-size:44px;" class="anim-float">🚀</span>
+      <div class="anim-name">float<br>上下浮动</div>
+    </div>
+    <div class="anim-card">
+      <span style="font-size:44px;" class="anim-pulse">💡</span>
+      <div class="anim-name">pulse<br>呼吸缩放</div>
+    </div>
+    <div class="anim-card">
+      <span style="font-size:44px;" class="anim-bounce">⚡</span>
+      <div class="anim-name">bounce<br>弹跳</div>
+    </div>
+    <div class="anim-card">
+      <span style="font-size:44px;" class="anim-spin">🔮</span>
+      <div class="anim-name">spin<br>持续旋转</div>
+    </div>
+    <div class="anim-card">
+      <span style="font-size:44px;" class="anim-shake">🔑</span>
+      <div class="anim-name">shake<br>摇晃强调</div>
+    </div>
+  </div>
+
+  <!-- CSS 代码 -->
+  <div style="margin-top:16px;">
+    <div class="code-block">
+<span class="c-cmt">/* 在 slide 里用大 emoji 的标准写法 */</span>
+<span class="c-cls">.slide-emoji</span> {
+  font-size: <span class="c-str">64px</span>;
+  line-height: <span class="c-str">1</span>;
+  display: <span class="c-str">block</span>;
+  margin-bottom: <span class="c-str">12px</span>;
+  animation: emoji-float <span class="c-str">3s</span> ease-in-out infinite; <span class="c-cmt">/* 封面用 */</span>
+}
+<span class="c-cmt">/* 入场动画（随 .r 类一起触发） */</span>
+<span class="c-cls">.r.on</span> <span class="c-cls">.slide-emoji</span> { animation-play-state: running; }
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 2: SVG 图标库（AI/Tech 30个）
+═══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-title">02 — SVG 图标库（AI · 科技 · 30个）</div>
+  <p style="font-size:13px;color:#6B7A99;margin-bottom:16px;line-height:1.6;">
+    纯 inline SVG，改 <code style="background:rgba(58,130,255,0.1);padding:1px 5px;border-radius:3px;font-size:11px;color:#3A82FF;">stroke</code> 颜色即可适配任何主题。
+    <span style="color:#3A82FF;font-weight:500;">推荐尺寸：32-48px，配合文字使用。</span>
+  </p>
+
+  <div class="grid-6">
+    <!-- AI/Robot -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#3A82FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="10" width="20" height="16" rx="3"/>
+        <circle cx="14" cy="17" r="2.5"/>
+        <circle cx="22" cy="17" r="2.5"/>
+        <path d="M14 22h8M18 10V7M13 7h10M10 17H6M26 17h4"/>
+      </svg>
+      <div class="icon-label">AI 机器人</div>
+    </div>
+
+    <!-- Neural Network -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="8" cy="10" r="3"/><circle cx="8" cy="26" r="3"/>
+        <circle cx="18" cy="7" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="18" cy="29" r="3"/>
+        <circle cx="28" cy="13" r="3"/><circle cx="28" cy="23" r="3"/>
+        <path d="M11 10l4-3M11 10l4 8M11 26l4 3M11 26l4-8M21 7l4 6M21 18l4-5M21 18l4 5M21 29l4-6"/>
+      </svg>
+      <div class="icon-label">神经网络</div>
+    </div>
+
+    <!-- Lightning/Speed -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#FFD600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 4L8 20h10l-3 12 13-16H18L21 4z" fill="rgba(255,214,0,0.12)"/>
+      </svg>
+      <div class="icon-label">效率闪电</div>
+    </div>
+
+    <!-- Brain -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round">
+        <path d="M18 28v-4M18 8c-4 0-7 2.5-7 6 0 2 1 3.5 2.5 4.5C12 20 11 22 11 24h14c0-2-1-4-2.5-5.5C24 17.5 25 16 25 14c0-3.5-3-6-7-6z"/>
+        <path d="M11 24h14M15 12c0 0-2 1-2 3M21 12c0 0 2 1 2 3M18 12v4"/>
+      </svg>
+      <div class="icon-label">智能大脑</div>
+    </div>
+
+    <!-- Rocket -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#F43F5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 4c0 0 6 4 6 12v2l4 4H8l4-4v-2C12 8 18 4 18 4z" fill="rgba(244,63,94,0.1)"/>
+        <path d="M14 22v3c0 1.5 1.5 3 4 3s4-1.5 4-3v-3M18 14v4"/>
+        <circle cx="18" cy="12" r="1.5" fill="#F43F5E"/>
+      </svg>
+      <div class="icon-label">发布上线</div>
+    </div>
+
+    <!-- Target -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#3A82FF" stroke-width="1.8">
+        <circle cx="18" cy="18" r="13"/>
+        <circle cx="18" cy="18" r="8"/>
+        <circle cx="18" cy="18" r="3" fill="#3A82FF"/>
+        <path d="M18 5V3M18 33v-2M5 18H3M33 18h-2" stroke-width="1.5"/>
+      </svg>
+      <div class="icon-label">精准目标</div>
+    </div>
+
+    <!-- Data Chart -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round">
+        <rect x="5" y="18" width="5" height="10" rx="1" fill="rgba(124,58,237,0.15)"/>
+        <rect x="13" y="12" width="5" height="16" rx="1" fill="rgba(124,58,237,0.2)"/>
+        <rect x="21" y="7" width="5" height="21" rx="1" fill="rgba(124,58,237,0.25)"/>
+        <path d="M5 28h26"/>
+        <path d="M7.5 14l6-4 8-3 7-3" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="2 2"/>
+      </svg>
+      <div class="icon-label">增长图表</div>
+    </div>
+
+    <!-- Savings/Cost -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round">
+        <path d="M8 26l8-8 5 4 7-10" stroke="#34D399" stroke-width="2"/>
+        <path d="M28 12l-6 0 0 6"/>
+        <circle cx="8" cy="26" r="2" fill="#34D399"/>
+      </svg>
+      <div class="icon-label">省钱节流</div>
+    </div>
+
+    <!-- Lock/Security -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#C4B5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="16" width="20" height="14" rx="3" fill="rgba(196,181,253,0.08)"/>
+        <path d="M12 16v-4a6 6 0 0 1 12 0v4"/>
+        <circle cx="18" cy="23" r="2.5" fill="#C4B5FD"/>
+        <path d="M18 25.5v2.5"/>
+      </svg>
+      <div class="icon-label">安全可靠</div>
+    </div>
+
+    <!-- API/Code -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#3A82FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="12,12 6,18 12,24"/>
+        <polyline points="24,12 30,18 24,24"/>
+        <line x1="20" y1="10" x2="16" y2="26"/>
+      </svg>
+      <div class="icon-label">API 代码</div>
+    </div>
+
+    <!-- Clock/Time -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#FB923C" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="18" cy="18" r="13"/>
+        <path d="M18 10v8l5 4"/>
+        <circle cx="18" cy="18" r="1.5" fill="#FB923C"/>
+      </svg>
+      <div class="icon-label">时间效率</div>
+    </div>
+
+    <!-- Key/Insight -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#FFD600" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="14" cy="16" r="7"/>
+        <path d="M19 21l10 10M25 27l-3-3"/>
+        <circle cx="14" cy="16" r="3" fill="rgba(255,214,0,0.15)"/>
+      </svg>
+      <div class="icon-label">关键洞察</div>
+    </div>
+
+    <!-- Star/Quality -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#FFD600" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="18,4 22,13 32,14 25,21 27,31 18,26 9,31 11,21 4,14 14,13" fill="rgba(255,214,0,0.1)"/>
+      </svg>
+      <div class="icon-label">顶级质量</div>
+    </div>
+
+    <!-- Infinity/Loop -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round">
+        <path d="M7 18c0-3.5 3-6 6-6s6 3 6 6-3 6-6 6-6-2.5-6-6z"/>
+        <path d="M29 18c0-3.5-3-6-6-6s-6 3-6 6 3 6 6 6 6-2.5 6-6z"/>
+      </svg>
+      <div class="icon-label">持续循环</div>
+    </div>
+
+    <!-- Layers -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="18,5 32,12 18,19 4,12" fill="rgba(52,211,153,0.08)"/>
+        <path d="M4 20l14 7 14-7M4 26l14 7 14-7"/>
+      </svg>
+      <div class="icon-label">分层系统</div>
+    </div>
+
+    <!-- Sparkle/Magic -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#E879F9" stroke-width="1.8" stroke-linecap="round">
+        <path d="M18 4v5M18 27v5M4 18h5M27 18h5"/>
+        <path d="M8.5 8.5l3.5 3.5M24 24l3.5 3.5M8.5 27.5l3.5-3.5M24 12l3.5-3.5"/>
+        <circle cx="18" cy="18" r="5" fill="rgba(232,121,249,0.12)"/>
+      </svg>
+      <div class="icon-label">魔法特效</div>
+    </div>
+
+    <!-- Diamond/Value -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#3A82FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="18,5 32,15 25,31 11,31 4,15" fill="rgba(58,130,255,0.08)"/>
+        <path d="M4 15h28M18 5l7 10-7 16-7-16 7-10"/>
+      </svg>
+      <div class="icon-label">高价值</div>
+    </div>
+
+    <!-- Signal/Strength -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round">
+        <path d="M6 26a16 16 0 0 1 24 0" opacity="0.3"/>
+        <path d="M10 22a10 10 0 0 1 16 0" opacity="0.6"/>
+        <path d="M14 18a6 6 0 0 1 8 0"/>
+        <circle cx="18" cy="24" r="2.5" fill="#34D399"/>
+      </svg>
+      <div class="icon-label">信号强度</div>
+    </div>
+
+    <!-- Graduation/Learn -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#FB923C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="18,7 32,14 18,21 4,14" fill="rgba(251,146,60,0.08)"/>
+        <path d="M8 17v8c0 0 4 4 10 4s10-4 10-4v-8"/>
+        <path d="M32 14v6"/>
+      </svg>
+      <div class="icon-label">学习成长</div>
+    </div>
+
+    <!-- Globe/Web -->
+    <div class="icon-card">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="18" cy="18" r="13"/>
+        <path d="M18 5c-4 4-6 8-6 13s2 9 6 13M18 5c4 4 6 8 6 13s-2 9-6 13"/>
+        <path d="M5 18h26M6 13h24M6 23h24"/>
+      </svg>
+      <div class="icon-label">全球/网络</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 3: CSS 几何装饰元素
+═══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-title">03 — CSS 几何装饰（背景 & 分区元素）</div>
+  <div class="grid-4">
+    <!-- Gradient Circle -->
+    <div class="shape-card">
+      <div style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#3A82FF,#7C3AED);opacity:0.8;box-shadow:0 0 30px rgba(58,130,255,0.3);"></div>
+      <div class="shape-label">渐变圆 · hero 装饰</div>
+    </div>
+    <!-- Ring -->
+    <div class="shape-card">
+      <div style="width:70px;height:70px;border-radius:50%;border:3px solid #3A82FF;opacity:0.6;box-shadow:0 0 20px rgba(58,130,255,0.2);position:relative;">
+        <div style="position:absolute;inset:8px;border-radius:50%;border:1px solid rgba(58,130,255,0.3);"></div>
+      </div>
+      <div class="shape-label">同心圆环</div>
+    </div>
+    <!-- Triangle accent -->
+    <div class="shape-card">
+      <div style="width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-bottom:52px solid rgba(124,58,237,0.4);filter:drop-shadow(0 0 12px rgba(124,58,237,0.4));"></div>
+      <div class="shape-label">三角强调</div>
+    </div>
+    <!-- Hexagon -->
+    <div class="shape-card">
+      <div style="width:64px;height:72px;background:rgba(52,211,153,0.15);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);border:1px solid rgba(52,211,153,0.3);"></div>
+      <div class="shape-label">六边形</div>
+    </div>
+    <!-- Blur orb -->
+    <div class="shape-card">
+      <div style="width:80px;height:60px;background:radial-gradient(ellipse at center,rgba(58,130,255,0.5),transparent 70%);filter:blur(8px);"></div>
+      <div class="shape-label">光晕 Blob</div>
+    </div>
+    <!-- Line divider -->
+    <div class="shape-card">
+      <div style="width:100%;max-width:140px;display:flex;align-items:center;gap:8px;">
+        <div style="flex:1;height:1px;background:linear-gradient(90deg,transparent,#3A82FF);"></div>
+        <div style="width:4px;height:4px;border-radius:50%;background:#3A82FF;box-shadow:0 0 8px #3A82FF;"></div>
+        <div style="flex:1;height:1px;background:linear-gradient(90deg,#3A82FF,transparent);"></div>
+      </div>
+      <div class="shape-label">渐变分割线</div>
+    </div>
+    <!-- Corner bracket -->
+    <div class="shape-card">
+      <div style="width:50px;height:50px;position:relative;">
+        <div style="position:absolute;top:0;left:0;width:16px;height:16px;border-top:2px solid #3A82FF;border-left:2px solid #3A82FF;"></div>
+        <div style="position:absolute;bottom:0;right:0;width:16px;height:16px;border-bottom:2px solid #7C3AED;border-right:2px solid #7C3AED;"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#4B5A78;font-family:'JetBrains Mono',monospace;">内容</div>
+      </div>
+      <div class="shape-label">角括号框</div>
+    </div>
+    <!-- Number badge -->
+    <div class="shape-card">
+      <div style="display:flex;gap:6px;">
+        <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#3A82FF,#7C3AED);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:#fff;">1</div>
+        <div style="width:32px;height:32px;border-radius:50%;background:rgba(58,130,255,0.15);border:1px solid rgba(58,130,255,0.3);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:#3A82FF;">2</div>
+        <div style="width:32px;height:32px;border-radius:50%;background:rgba(58,130,255,0.08);border:1px solid rgba(58,130,255,0.15);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:#4B5A78;">3</div>
+      </div>
+      <div class="shape-label">步骤数字</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 4: 真实 Slide 使用示例
+═══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-title">04 — 实际 Slide 效果预览（半尺寸展示）</div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;">
+
+    <!-- Slide: 封面带大 Emoji -->
+    <div class="slide-preview">
+      <div class="sp-grain"></div>
+      <div class="sp-glow"></div>
+      <div class="sp-content" style="display:flex;flex-direction:column;gap:8px;">
+        <span style="font-size:28px;display:block;animation:emoji-float 3s ease-in-out infinite;">🤖</span>
+        <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#3A82FF;font-family:'Space Grotesk',sans-serif;">EP01 · AI 工具</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;line-height:1.1;letter-spacing:-0.02em;color:#F8FAFC;">省下 AI<br><span style="background:linear-gradient(135deg,#3A82FF,#7C3AED);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">85% 成本</span></div>
+        <div style="font-size:11px;color:#6B7A99;line-height:1.5;">这个方法，大部分人都不知道</div>
+        <div style="display:flex;gap:4px;margin-top:4px;">
+          <span style="font-size:9px;background:rgba(58,130,255,0.12);color:#3A82FF;border:1px solid rgba(58,130,255,0.2);padding:3px 7px;border-radius:100px;font-weight:600;">Advisor</span>
+          <span style="font-size:9px;background:rgba(124,58,237,0.12);color:#7C3AED;border:1px solid rgba(124,58,237,0.2);padding:3px 7px;border-radius:100px;font-weight:600;">省钱</span>
+        </div>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:8px 16px;display:flex;justify-content:space-between;font-size:8px;color:rgba(255,255,255,0.2);border-top:1px solid rgba(255,255,255,0.05);">
+        <span>Tricia Notes</span><span>01/08</span>
+      </div>
+    </div>
+
+    <!-- Slide: SVG 图标 + 数据 -->
+    <div class="slide-preview" style="background:#091510;">
+      <div class="sp-grain"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 30% 30%,rgba(52,211,153,0.12),transparent 65%);z-index:1;"></div>
+      <div class="sp-content" style="display:flex;flex-direction:column;gap:8px;">
+        <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#34D399;font-family:'Space Grotesk',sans-serif;position:relative;z-index:5;">CHAPTER 2</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;line-height:1.1;color:#ECFDF5;position:relative;z-index:5;">三个核心指标<br>你必须知道</div>
+        <div style="display:flex;gap:6px;margin-top:4px;position:relative;z-index:5;">
+          <div style="flex:1;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.15);border-radius:8px;padding:8px;text-align:center;">
+            <div style="font-size:8px;margin-bottom:2px;display:flex;justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 36 36" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round">
+                <path d="M8 26l8-8 5 4 7-10"/><path d="M28 12l-6 0 0 6"/>
+              </svg>
+            </div>
+            <div style="font-size:14px;font-weight:700;color:#34D399;font-family:'Space Grotesk',sans-serif;">+41%</div>
+            <div style="font-size:8px;color:rgba(110,231,183,0.5);">性能</div>
+          </div>
+          <div style="flex:1;background:rgba(52,211,153,0.05);border:1px solid rgba(52,211,153,0.1);border-radius:8px;padding:8px;text-align:center;">
+            <div style="font-size:8px;margin-bottom:2px;display:flex;justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 36 36" fill="none" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round">
+                <circle cx="18" cy="18" r="13"/><path d="M18 10v8l5 4"/>
+              </svg>
+            </div>
+            <div style="font-size:14px;font-weight:700;color:#6EE7B7;font-family:'Space Grotesk',sans-serif;">-85%</div>
+            <div style="font-size:8px;color:rgba(110,231,183,0.5);">成本</div>
+          </div>
+          <div style="flex:1;background:rgba(52,211,153,0.03);border:1px solid rgba(52,211,153,0.08);border-radius:8px;padding:8px;text-align:center;">
+            <div style="font-size:8px;margin-bottom:2px;display:flex;justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 36 36" fill="none" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="18,5 32,15 25,31 11,31 4,15"/>
+              </svg>
+            </div>
+            <div style="font-size:14px;font-weight:700;color:#A7F3D0;font-family:'Space Grotesk',sans-serif;">TOP</div>
+            <div style="font-size:8px;color:rgba(110,231,183,0.5);">效果</div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:8px 16px;display:flex;justify-content:space-between;font-size:8px;color:rgba(52,211,153,0.2);border-top:1px solid rgba(52,211,153,0.06);">
+        <span>Tricia Notes</span><span>03/08</span>
+      </div>
+    </div>
+
+    <!-- Slide: Emoji 步骤列表 -->
+    <div class="slide-preview" style="background:#111111;">
+      <div class="sp-grain"></div>
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#FFD600,#FF5F1F);"></div>
+      <div class="sp-content" style="display:flex;flex-direction:column;gap:8px;padding-top:16px;">
+        <div style="font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#FFD600;font-family:'Space Grotesk',sans-serif;">HOW TO · 三步骤</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;line-height:1.1;color:#F5F5F5;">怎么用<br><span style="color:#FFD600;">Advisor 策略</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+          <div style="display:flex;align-items:center;gap:8px;background:#1A1A1A;border-radius:8px;padding:8px 10px;border:1px solid #252525;">
+            <span style="font-size:18px;">⚡</span>
+            <div>
+              <div style="font-size:11px;font-weight:600;color:#F5F5F5;font-family:'Space Grotesk',sans-serif;">Step 1</div>
+              <div style="font-size:10px;color:#666;line-height:1.4;">Sonnet 先处理所有任务</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;background:#1A1A1A;border-radius:8px;padding:8px 10px;border:1px solid #252525;">
+            <span style="font-size:18px;">🤖</span>
+            <div>
+              <div style="font-size:11px;font-weight:600;color:#FFD600;font-family:'Space Grotesk',sans-serif;">Step 2</div>
+              <div style="font-size:10px;color:#666;line-height:1.4;">遇难题才请教 Opus</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;background:#FFD600;border-radius:8px;padding:8px 10px;">
+            <span style="font-size:18px;">🏆</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:#111;font-family:'Space Grotesk',sans-serif;">结果</div>
+              <div style="font-size:10px;color:#555;line-height:1.4;">省 85% 成本 + 性能更强</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:8px 16px;display:flex;justify-content:space-between;font-size:8px;color:#333;border-top:1px solid #1A1A1A;">
+        <span>Tricia Notes</span><span>05/08</span>
+      </div>
+    </div>
+
+    <!-- Slide: CSS Shapes + 引用 -->
+    <div class="slide-preview" style="background:#0F0A1A;">
+      <div class="sp-grain"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(139,92,246,0.15),transparent 65%);z-index:1;"></div>
+      <!-- Corner brackets -->
+      <div style="position:absolute;top:16px;left:16px;width:18px;height:18px;border-top:1.5px solid rgba(167,139,250,0.4);border-left:1.5px solid rgba(167,139,250,0.4);z-index:5;"></div>
+      <div style="position:absolute;bottom:32px;right:16px;width:18px;height:18px;border-bottom:1.5px solid rgba(167,139,250,0.3);border-right:1.5px solid rgba(167,139,250,0.3);z-index:5;"></div>
+      <div class="sp-content" style="display:flex;flex-direction:column;justify-content:center;height:220px;gap:12px;">
+        <span style="font-size:32px;display:block;text-align:center;">🔮</span>
+        <div style="font-size:9px;text-align:center;letter-spacing:0.08em;color:rgba(167,139,250,0.5);text-transform:uppercase;font-family:'Space Grotesk',sans-serif;">核心观点</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;line-height:1.3;color:#EEE9FF;text-align:center;letter-spacing:-0.01em;">
+          "未来最贵的技能<br>是<span style="background:linear-gradient(135deg,#A78BFA,#E879F9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;">调度 AI</span><br>而不是替代 AI"
+        </div>
+        <div style="display:flex;justify-content:center;">
+          <div style="width:40px;height:1px;background:linear-gradient(90deg,transparent,rgba(167,139,250,0.4),transparent);"></div>
+        </div>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:8px 16px;display:flex;justify-content:space-between;font-size:8px;color:rgba(167,139,250,0.2);border-top:1px solid rgba(139,92,246,0.08);">
+        <span>Tricia Notes</span><span>06/08</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 5: 快速参考
+═══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-title">05 — 使用原则速查</div>
+  <div class="grid-3">
+    <div class="combo-card">
+      <div style="font-size:24px;margin-bottom:10px;">✅</div>
+      <div style="font-size:13px;font-weight:600;color:#34D399;margin-bottom:6px;">正确用法</div>
+      <div style="font-size:12px;color:#6B7A99;line-height:1.7;">
+        · 每页最多 1 个大 emoji<br>
+        · emoji 做视觉锚点，不做装饰<br>
+        · SVG 图标配合文字标签<br>
+        · 同一套 slides 用同一种图标风格<br>
+        · 图标颜色跟主题强调色一致
+      </div>
+    </div>
+    <div class="combo-card">
+      <div style="font-size:24px;margin-bottom:10px;">❌</div>
+      <div style="font-size:13px;font-weight:600;color:#F43F5E;margin-bottom:6px;">避免踩坑</div>
+      <div style="font-size:12px;color:#6B7A99;line-height:1.7;">
+        · 一页里放 3 个以上 emoji<br>
+        · emoji + 插图 + 图标混用<br>
+        · 小 emoji 当正文装饰<br>
+        · 卡通风和极简风混搭<br>
+        · 彩色图标 + 彩色文字 = 乱
+      </div>
+    </div>
+    <div class="combo-card">
+      <div style="font-size:24px;margin-bottom:10px;">💡</div>
+      <div style="font-size:13px;font-weight:600;color:#3A82FF;margin-bottom:6px;">最佳场景</div>
+      <div style="font-size:12px;color:#6B7A99;line-height:1.7;">
+        · 大 emoji → 封面、引言页<br>
+        · SVG 图标 → 数据卡片、步骤列表<br>
+        · CSS 形状 → 背景装饰、分割<br>
+        · 数字 badge → 步骤顺序<br>
+        · 角括号 → 引用、定义
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content-wrap -->
+</body>
+</html>

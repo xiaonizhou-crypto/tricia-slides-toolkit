@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>Slide Editor — Tricia Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════
+   EDITOR CHROME (Linear dark)
+═══════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --e-bg: #000;
+  --e-surface: #0A0A0A;
+  --e-elevated: #111;
+  --e-card: #151515;
+  --e-border: #1F1F1F;
+  --e-border2: #2A2A2A;
+  --e-accent: #5E6AD2;
+  --e-text: #E8E8E8;
+  --e-muted: #666;
+  --e-dim: #333;
+  --top-h: 52px;
+  --left-w: 160px;
+  --right-w: 220px;
+}
+body {
+  font-family:'Inter', sans-serif;
+  background:var(--e-bg);
+  color:var(--e-text);
+  height:100vh; overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  user-select:none;
+}
+/* Top Bar */
+.top-bar {
+  height:var(--top-h);
+  background:var(--e-surface);
+  border-bottom:1px solid var(--e-border);
+  display:flex; align-items:center;
+  padding:0 16px; gap:12px;
+  position:fixed; top:0; left:0; right:0; z-index:200;
+}
+.logo {
+  font-size:13px; font-weight:600; letter-spacing:-0.02em;
+  color:#fff; margin-right:8px; flex-shrink:0;
+}
+.logo span { color:var(--e-accent); }
+.divider-v { width:1px; height:24px; background:var(--e-border); }
+/* Theme buttons */
+.theme-btn {
+  height:28px; padding:0 12px; border-radius:5px;
+  border:1px solid var(--e-border); background:var(--e-elevated);
+  color:var(--e-muted); font-size:11px; font-weight:500;
+  font-family:inherit; cursor:pointer;
+  transition:all 0.15s; flex-shrink:0;
+  display:flex; align-items:center; gap:5px;
+}
+.theme-btn .dot {
+  width:7px; height:7px; border-radius:50%;
+}
+.theme-btn:hover, .theme-btn.active {
+  border-color:var(--e-accent); color:#fff;
+  background:rgba(94,106,210,0.12);
+}
+.theme-btn.active { box-shadow:0 0 0 1px var(--e-accent); }
+.spacer { flex:1; }
+.top-btn {
+  height:28px; padding:0 12px;
+  border-radius:5px; border:1px solid var(--e-border);
+  background:var(--e-elevated); color:var(--e-text);
+  font-size:11px; font-weight:500; font-family:inherit;
+  cursor:pointer; transition:all 0.15s;
+  display:flex; align-items:center; gap:5px;
+}
+.top-btn:hover { border-color:var(--e-border2); background:var(--e-card); }
+.top-btn.danger:hover { border-color:#EF4444; color:#EF4444; }
+.top-btn.export { background:var(--e-accent); border-color:var(--e-accent); color:#fff; }
+.top-btn.export:hover { background:#6872D8; }
+
+/* Main Layout */
+.editor-body {
+  display:flex;
+  height:calc(100vh - var(--top-h));
+  margin-top:var(--top-h);
+}
+
+/* Left: Slide Panel */
+.slide-panel {
+  width:var(--left-w); flex-shrink:0;
+  background:var(--e-surface);
+  border-right:1px solid var(--e-border);
+  display:flex; flex-direction:column;
+  overflow-y:auto; padding:12px 8px;
+  gap:8px;
+}
+.slide-panel::-webkit-scrollbar { width:3px; }
+.slide-panel::-webkit-scrollbar-thumb { background:#222; border-radius:2px; }
+.slide-thumb {
+  width:100%; aspect-ratio:430/538;
+  border-radius:6px; border:2px solid transparent;
+  cursor:pointer; overflow:hidden; position:relative;
+  background:#1A1A1A; flex-shrink:0;
+  transition:all 0.15s;
+}
+.slide-thumb:hover { border-color:var(--e-border2); }
+.slide-thumb.active { border-color:var(--e-accent); }
+.slide-thumb iframe {
+  width:430px; height:538px;
+  transform-origin:top left;
+  pointer-events:none; border:none;
+}
+.thumb-label {
+  position:absolute; bottom:4px; right:6px;
+  font-size:9px; color:var(--e-muted);
+  font-family:'JetBrains Mono', monospace;
+}
+.add-slide-btn {
+  width:100%; aspect-ratio:430/538;
+  border-radius:6px; border:1px dashed var(--e-border);
+  background:transparent; color:var(--e-muted);
+  font-size:20px; cursor:pointer; flex-shrink:0;
+  transition:all 0.15s; font-family:inherit;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+}
+.add-slide-btn span { font-size:10px; }
+.add-slide-btn:hover { border-color:var(--e-accent); color:var(--e-accent); }
+
+/* Center: Canvas */
+.canvas-area {
+  flex:1; display:flex; align-items:center; justify-content:center;
+  background:#050505; position:relative; overflow:auto;
+}
+.canvas-wrapper {
+  position:relative;
+  box-shadow:0 0 0 1px rgba(255,255,255,0.04), 0 24px 64px rgba(0,0,0,0.6);
+}
+.canvas-wrapper::before {
+  content:'EDITING';
+  position:absolute; top:-24px; left:0;
+  font-size:10px; font-weight:600; letter-spacing:0.12em;
+  color:var(--e-accent); opacity:0.6;
+}
+
+/* Right: Properties Panel */
+.props-panel {
+  width:var(--right-w); flex-shrink:0;
+  background:var(--e-surface);
+  border-left:1px solid var(--e-border);
+  display:flex; flex-direction:column;
+  overflow-y:auto;
+}
+.props-panel::-webkit-scrollbar { width:3px; }
+.props-panel::-webkit-scrollbar-thumb { background:#222; border-radius:2px; }
+.props-tabs {
+  display:flex; border-bottom:1px solid var(--e-border);
+  flex-shrink:0;
+}
+.props-tab {
+  flex:1; height:36px; display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:500; color:var(--e-muted);
+  cursor:pointer; border-bottom:2px solid transparent;
+  transition:all 0.15s;
+}
+.props-tab.active { color:#fff; border-bottom-color:var(--e-accent); }
+.tab-content { display:none; padding:16px 12px; }
+.tab-content.active { display:flex; flex-direction:column; gap:12px; }
+.prop-section { display:flex; flex-direction:column; gap:8px; }
+.prop-label {
+  font-size:10px; font-weight:600; letter-spacing:0.08em;
+  text-transform:uppercase; color:var(--e-muted);
+}
+.prop-row { display:flex; gap:6px; }
+.prop-btn {
+  flex:1; height:28px; border-radius:5px;
+  border:1px solid var(--e-border); background:var(--e-elevated);
+  color:var(--e-text); font-size:11px; font-weight:500;
+  font-family:inherit; cursor:pointer; transition:all 0.15s;
+  display:flex; align-items:center; justify-content:center; gap:4px;
+}
+.prop-btn:hover { border-color:var(--e-border2); background:var(--e-card); }
+.prop-btn.active { border-color:var(--e-accent); color:var(--e-accent); background:rgba(94,106,210,0.1); }
+.color-row { display:flex; gap:5px; flex-wrap:wrap; }
+.color-swatch {
+  width:24px; height:24px; border-radius:5px;
+  cursor:pointer; border:2px solid transparent;
+  transition:all 0.15s; flex-shrink:0;
+}
+.color-swatch:hover, .color-swatch.active { border-color:#fff; transform:scale(1.1); }
+.size-row { display:flex; gap:4px; align-items:center; }
+.size-val {
+  flex:1; text-align:center; font-size:13px; font-weight:600;
+  color:#fff; font-family:'JetBrains Mono', monospace;
+}
+.size-btn {
+  width:28px; height:28px; border-radius:5px;
+  border:1px solid var(--e-border); background:var(--e-elevated);
+  color:var(--e-text); font-size:16px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  font-family:inherit; transition:all 0.15s;
+}
+.size-btn:hover { border-color:var(--e-accent); color:var(--e-accent); }
+
+/* Effect Components */
+.effect-item {
+  border:1px solid var(--e-border); border-radius:7px;
+  padding:10px 12px; cursor:pointer;
+  display:flex; align-items:center; gap:10px;
+  transition:all 0.15s;
+}
+.effect-item:hover { border-color:var(--e-border2); background:var(--e-card); }
+.effect-icon { font-size:16px; flex-shrink:0; }
+.effect-info { flex:1; }
+.effect-name { font-size:12px; font-weight:500; }
+.effect-desc { font-size:10px; color:var(--e-muted); margin-top:1px; }
+.effect-add {
+  font-size:16px; color:var(--e-muted); flex-shrink:0;
+  transition:color 0.15s;
+}
+.effect-item:hover .effect-add { color:var(--e-accent); }
+
+/* Floating Text Toolbar */
+.text-toolbar {
+  position:fixed; z-index:300;
+  background:var(--e-elevated);
+  border:1px solid var(--e-border2);
+  border-radius:7px; padding:4px;
+  display:none; gap:3px; align-items:center;
+  box-shadow:0 8px 24px rgba(0,0,0,0.4);
+}
+.text-toolbar.visible { display:flex; }
+.tb-btn {
+  width:28px; height:28px; border-radius:5px;
+  border:none; background:transparent;
+  color:var(--e-text); font-size:12px; font-weight:600;
+  cursor:pointer; transition:all 0.15s; font-family:inherit;
+  display:flex; align-items:center; justify-content:center;
+}
+.tb-btn:hover { background:var(--e-card); color:#fff; }
+.tb-btn.active { background:var(--e-accent); color:#fff; }
+.tb-div { width:1px; height:18px; background:var(--e-border); }
+
+/* ═══════════════════════════════════
+   SLIDE THEMES (CSS Variables)
+═══════════════════════════════════ */
+.slide-deck {
+  width:430px; height:538px;
+  position:relative;
+}
+
+/* BOLD theme */
+.t-bold .slide {
+  --bar: linear-gradient(90deg,#FFD600,#FF5F1F);
+  --bg: #FFFFFF;
+  --text1: #111111;
+  --text2: #444444;
+  --accent: #FFD600;
+  --accent2: #FF5F1F;
+  --card-bg: #111111;
+  --card-text: #FFFFFF;
+  --font-h: 'Archivo Black', sans-serif;
+  --font-b: 'Space Grotesk', sans-serif;
+  --label-color: #999;
+  --footer-color: #CCC;
+}
+/* STRIPE theme */
+.t-stripe .slide {
+  --bar: linear-gradient(90deg,#635BFF,#00D4AA);
+  --bg: #0A2540;
+  --text1: #FFFFFF;
+  --text2: rgba(255,255,255,0.65);
+  --accent: #635BFF;
+  --accent2: #00D4AA;
+  --card-bg: rgba(255,255,255,0.08);
+  --card-text: #FFFFFF;
+  --font-h: 'Inter', sans-serif;
+  --font-b: 'Inter', sans-serif;
+  --label-color: rgba(255,255,255,0.4);
+  --footer-color: rgba(255,255,255,0.3);
+}
+/* LINEAR theme */
+.t-linear .slide {
+  --bar: linear-gradient(90deg,#5E6AD2,#8B5CF6);
+  --bg: #0A0A0A;
+  --text1: #E8E8E8;
+  --text2: #8A8F98;
+  --accent: #5E6AD2;
+  --accent2: #4ADE80;
+  --card-bg: #151515;
+  --card-text: #E8E8E8;
+  --font-h: 'Inter', sans-serif;
+  --font-b: 'Inter', sans-serif;
+  --label-color: #555;
+  --footer-color: #333;
+}
+/* CLEAN theme */
+.t-clean .slide {
+  --bar: linear-gradient(90deg,#0D9488,#14B8A6);
+  --bg: #FAFBFC;
+  --text1: #1E293B;
+  --text2: #475569;
+  --accent: #0D9488;
+  --accent2: #14B8A6;
+  --card-bg: #FFFFFF;
+  --card-text: #1E293B;
+  --font-h: -apple-system,'PingFang SC',sans-serif;
+  --font-b: -apple-system,'PingFang SC',sans-serif;
+  --label-color: #94A3B8;
+  --footer-color: #CBD5E1;
+}
+/* PARCHMENT theme */
+.t-parchment .slide {
+  --bar: #1C1917;
+  --bg: #F4EFE6;
+  --text1: #1C1917;
+  --text2: #44403C;
+  --accent: #C2410C;
+  --accent2: #92400E;
+  --card-bg: #FFFDF8;
+  --card-text: #1C1917;
+  --font-h: -apple-system,'PingFang SC',sans-serif;
+  --font-b: -apple-system,'PingFang SC',sans-serif;
+  --label-color: #A8A29E;
+  --footer-color: #A8A29E;
+}
+
+/* Slide base */
+.slide {
+  width:430px; height:538px;
+  background:var(--bg);
+  position:absolute; inset:0;
+  display:flex; flex-direction:column;
+  overflow:hidden;
+  font-family:var(--font-b);
+}
+.s-topbar {
+  height:5px; flex-shrink:0;
+  background:var(--bar);
+}
+.t-parchment .s-topbar { height:6px; }
+.s-inner {
+  flex:1; padding:24px 26px 0;
+  display:flex; flex-direction:column; gap:10px;
+  position:relative; overflow:hidden;
+}
+.s-label {
+  font-size:11px; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--label-color);
+  font-family:var(--font-b);
+  outline:none; min-height:16px;
+}
+.s-title {
+  font-size:36px; font-weight:700; line-height:1.1;
+  letter-spacing:-0.02em; color:var(--text1);
+  font-family:var(--font-h); outline:none;
+  min-height:44px;
+}
+.t-bold .s-title { font-size:38px; }
+.t-stripe .s-title { font-size:34px; letter-spacing:-0.03em; }
+.t-linear .s-title { font-size:32px; letter-spacing:-0.03em; }
+.s-body {
+  font-size:14px; line-height:1.7; color:var(--text2);
+  font-family:var(--font-b); outline:none;
+  min-height:24px; flex:1;
+}
+/* card style within slide */
+.s-card {
+  background:var(--card-bg); color:var(--card-text);
+  border-radius:10px; padding:14px 16px;
+  font-size:13px; line-height:1.6;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.t-clean .s-card { border-color:#E2E8F0; }
+.t-parchment .s-card { border-color:#E5DDD0; }
+.t-bold .s-card { background:#F5F5F5; color:#111; border-color:#E0E0E0; }
+/* accent highlight */
+.s-hl { background:var(--accent); padding:1px 6px; border-radius:3px; color:var(--bg); }
+.t-stripe .s-hl { color:#fff; }
+.t-linear .s-hl { color:#fff; }
+/* Effects zone */
+.s-effects {
+  display:flex; flex-direction:column; gap:8px;
+}
+/* Progress bar */
+.e-progress { }
+.e-progress-header {
+  display:flex; justify-content:space-between;
+  font-size:11px; color:var(--text2); margin-bottom:4px;
+}
+.e-progress-track {
+  height:6px; background:rgba(128,128,128,0.15); border-radius:3px; overflow:hidden;
+}
+.e-progress-fill {
+  height:100%; border-radius:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  width:0%; transition:width 1.2s cubic-bezier(0.4,0,0.2,1);
+}
+/* Counter stat */
+.e-stats { display:flex; gap:10px; }
+.e-stat {
+  flex:1; background:var(--card-bg);
+  border:1px solid rgba(128,128,128,0.12);
+  border-radius:8px; padding:12px;
+  text-align:center;
+}
+.e-stat-num {
+  font-size:28px; font-weight:700; letter-spacing:-0.03em;
+  color:var(--accent); line-height:1;
+}
+.e-stat-label { font-size:10px; color:var(--text2); margin-top:4px; }
+/* Flip card */
+.e-flip { perspective:600px; cursor:pointer; }
+.e-flip-inner {
+  width:100%; height:80px;
+  position:relative; transform-style:preserve-3d;
+  transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.e-flip.flipped .e-flip-inner { transform:rotateY(180deg); }
+.e-flip-front, .e-flip-back {
+  position:absolute; inset:0;
+  backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px; font-weight:600;
+}
+.e-flip-front { background:var(--card-bg); color:var(--text2); border:1px solid rgba(128,128,128,0.12); }
+.e-flip-back { background:var(--accent); color:var(--bg); transform:rotateY(180deg); }
+/* Tag row */
+.e-tags { display:flex; gap:6px; flex-wrap:wrap; }
+.e-tag {
+  display:inline-block; font-size:11px; font-weight:600;
+  padding:4px 10px; border-radius:20px;
+  background:rgba(128,128,128,0.12); color:var(--text2);
+  border:1px solid rgba(128,128,128,0.15);
+  outline:none;
+}
+.e-tag-accent {
+  background:var(--accent); color:var(--bg);
+  border-color:var(--accent);
+}
+/* Ring chart */
+.e-rings { display:flex; gap:12px; justify-content:center; }
+.e-ring { text-align:center; }
+.e-ring svg { width:64px; height:64px; transform:rotate(-90deg); }
+.e-ring-bg { fill:none; stroke:rgba(128,128,128,0.12); stroke-width:5; }
+.e-ring-fill {
+  fill:none; stroke-width:5; stroke-linecap:round;
+  stroke-dasharray:170; stroke-dashoffset:170;
+  transition:stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1);
+}
+.e-ring-val { font-size:12px; font-weight:700; color:var(--text1); margin-top:-48px; position:relative; }
+.e-ring-lbl { font-size:9px; color:var(--text2); margin-top:6px; }
+/* Checklist */
+.e-checklist { display:flex; flex-direction:column; gap:6px; }
+.e-check-item {
+  display:flex; align-items:center; gap:8px;
+  font-size:13px; color:var(--text2); outline:none;
+}
+.e-check-dot {
+  width:16px; height:16px; border-radius:50%;
+  border:2px solid var(--accent2); flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:9px; color:var(--accent2);
+}
+/* Divider */
+.e-divider { height:1px; background:rgba(128,128,128,0.12); margin:2px 0; }
+/* Quote */
+.e-quote {
+  border-left:3px solid var(--accent);
+  padding:8px 12px;
+  font-size:13px; font-style:italic; color:var(--text2);
+  background:var(--card-bg); border-radius:0 8px 8px 0;
+  outline:none;
+}
+/* Gradient text */
+.e-gradient-text {
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+/* Footer */
+.s-footer {
+  padding:10px 26px;
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:10px; color:var(--footer-color);
+  border-top:1px solid rgba(128,128,128,0.08);
+  flex-shrink:0;
+}
+.s-brand { outline:none; }
+
+/* contenteditable placeholder */
+[contenteditable]:empty::before {
+  content:attr(data-ph);
+  color:rgba(128,128,128,0.3); pointer-events:none;
+}
+[contenteditable]:focus {
+  outline:2px dashed rgba(94,106,210,0.4);
+  outline-offset:3px; border-radius:3px;
+}
+
+/* Editing glow on elements */
+[contenteditable]:hover {
+  outline:1px dashed rgba(94,106,210,0.2);
+  outline-offset:2px; border-radius:3px;
+}
+
+/* Edit tip */
+.edit-tip {
+  position:fixed; bottom:16px; left:50%;
+  transform:translateX(-50%);
+  background:var(--e-elevated); border:1px solid var(--e-border2);
+  border-radius:7px; padding:6px 14px;
+  font-size:11px; color:var(--e-muted);
+  z-index:100;
+  display:flex; align-items:center; gap:6px;
+}
+kbd {
+  background:var(--e-card); border:1px solid var(--e-border2);
+  border-radius:4px; padding:1px 5px;
+  font-size:10px; font-family:'JetBrains Mono', monospace;
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="logo">Slide <span>Editor</span></div>
+  <div class="divider-v"></div>
+  <button class="theme-btn active" data-theme="t-bold" onclick="setTheme(this)">
+    <span class="dot" style="background:#FFD600"></span>Bold
+  </button>
+  <button class="theme-btn" data-theme="t-stripe" onclick="setTheme(this)">
+    <span class="dot" style="background:#635BFF"></span>Stripe
+  </button>
+  <button class="theme-btn" data-theme="t-linear" onclick="setTheme(this)">
+    <span class="dot" style="background:#5E6AD2"></span>Linear
+  </button>
+  <button class="theme-btn" data-theme="t-clean" onclick="setTheme(this)">
+    <span class="dot" style="background:#0D9488"></span>Clean
+  </button>
+  <button class="theme-btn" data-theme="t-parchment" onclick="setTheme(this)">
+    <span class="dot" style="background:#C2410C"></span>Parchment
+  </button>
+  <div class="divider-v"></div>
+  <button class="top-btn" onclick="addSlide()">＋ 新建页</button>
+  <button class="top-btn danger" onclick="deleteSlide()">删除页</button>
+  <div class="spacer"></div>
+  <button class="top-btn" onclick="duplicateSlide()">复制当前页</button>
+  <button class="top-btn export" onclick="exportHTML()">↓ 导出 HTML</button>
+</div>
+
+<!-- EDITOR BODY -->
+<div class="editor-body">
+
+  <!-- LEFT: Slide Navigator -->
+  <div class="slide-panel" id="slidePanel">
+    <!-- thumbnails built by JS -->
+    <button class="add-slide-btn" onclick="addSlide()">＋<span>新建页</span></button>
+  </div>
+
+  <!-- CENTER: Canvas -->
+  <div class="canvas-area">
+    <div class="canvas-wrapper" id="canvasWrapper">
+      <div class="slide-deck t-bold" id="deck">
+        <!-- slides inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Properties -->
+  <div class="props-panel">
+    <div class="props-tabs">
+      <div class="props-tab active" data-tab="text" onclick="switchTab(this)">文字</div>
+      <div class="props-tab" data-tab="effects" onclick="switchTab(this)">效果</div>
+      <div class="props-tab" data-tab="layout" onclick="switchTab(this)">布局</div>
+    </div>
+
+    <!-- TEXT TAB -->
+    <div class="tab-content active" id="tab-text">
+      <div class="prop-section">
+        <div class="prop-label">字号</div>
+        <div class="size-row">
+          <button class="size-btn" onclick="adjustSize(-2)">−</button>
+          <div class="size-val" id="sizeVal">—</div>
+          <button class="size-btn" onclick="adjustSize(2)">＋</button>
+        </div>
+      </div>
+      <div class="prop-section">
+        <div class="prop-label">字重</div>
+        <div class="prop-row">
+          <button class="prop-btn" onclick="execFmt('bold')"><b>B</b></button>
+          <button class="prop-btn" onclick="execFmt('italic')"><i>I</i></button>
+          <button class="prop-btn" onclick="execFmt('strikeThrough')"><s>S</s></button>
+        </div>
+      </div>
+      <div class="prop-section">
+        <div class="prop-label">颜色</div>
+        <div class="color-row">
+          <div class="color-swatch" style="background:#FFD600" onclick="applyColor('#FFD600')"></div>
+          <div class="color-swatch" style="background:#FF5F1F" onclick="applyColor('#FF5F1F')"></div>
+          <div class="color-swatch" style="background:#635BFF" onclick="applyColor('#635BFF')"></div>
+          <div class="color-swatch" style="background:#00D4AA" onclick="applyColor('#00D4AA')"></div>
+          <div class="color-swatch" style="background:#5E6AD2" onclick="applyColor('#5E6AD2')"></div>
+          <div class="color-swatch" style="background:#4ADE80" onclick="applyColor('#4ADE80')"></div>
+          <div class="color-swatch" style="background:#F59E0B" onclick="applyColor('#F59E0B')"></div>
+          <div class="color-swatch" style="background:#EF4444" onclick="applyColor('#EF4444')"></div>
+          <div class="color-swatch" style="background:#C2410C" onclick="applyColor('#C2410C')"></div>
+          <div class="color-swatch" style="background:#FFFFFF;border:1px solid #333" onclick="applyColor('#FFFFFF')"></div>
+          <div class="color-swatch" style="background:#111111;border:1px solid #333" onclick="applyColor('#111111')"></div>
+          <div class="color-swatch" style="background:#888888" onclick="applyColor('#888888')"></div>
+        </div>
+      </div>
+      <div class="prop-section">
+        <div class="prop-label">对齐</div>
+        <div class="prop-row">
+          <button class="prop-btn" onclick="execFmt('justifyLeft')">≡ 左</button>
+          <button class="prop-btn" onclick="execFmt('justifyCenter')">≡ 中</button>
+          <button class="prop-btn" onclick="execFmt('justifyRight')">≡ 右</button>
+        </div>
+      </div>
+      <div class="prop-section">
+        <div class="prop-label">品牌文字</div>
+        <div class="prop-row">
+          <button class="prop-btn" onclick="setBrand('Tricia Notes')">Tricia Notes</button>
+          <button class="prop-btn" onclick="setBrand('ClawOS')">ClawOS</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EFFECTS TAB -->
+    <div class="tab-content" id="tab-effects">
+      <div class="prop-label" style="margin-bottom:4px;">点击插入到当前页底部</div>
+
+      <div class="effect-item" onclick="addEffect('progress')">
+        <div class="effect-icon">📊</div>
+        <div class="effect-info">
+          <div class="effect-name">进度条</div>
+          <div class="effect-desc">带标签的渐变进度条</div>
+        </div>
+        <div class="effect-add">＋</div>
+      </div>
+      <div class="effect-item" onclick="addEffect('stats')">
+        <div class="effect-icon">🔢</div>
+        <div class="effect-info">
+          <div class="effect-name">数字统计卡</div>
+          <div class="effect-desc">3 个数字滚动动效</div>
+        </div>
+        <div class="effect-add">＋</div>
+      </div>
+      <div class="effect-item" onclick="addEffect('flip')">
+        <div class="effect-icon">🔄</div>
+        <div class="effect-info">
+          <div class="effect-name">翻转卡片</div>
+          <div class="effect-desc">点击翻面，正反可编辑</div>
+        </div>
+        <div class="effect-add">＋</div>
+      </div>
+      <div class="effect-item" onclick="addEffect('rings')">
+        <div class="effect-icon">⭕</div>
+        <div class="effect-info">
+          <div class="effect-name">环形图</div>
+          <div class="effect-desc">3 个百分比圆环</div>
+        </div>
+        <div class="effect-add">＋</div>
+      </div>
+      <div class="effect-item" onclick="addEffect('tags')">
+        <div class="effect-icon">🏷</div>
+        <div class="effect-info">
+          <div class="effect-name">标签组</div>
+          <div class="effect-desc">可编辑的 tag pills</div>
+        </div>
+        <div class="effect-add">＋</div>
+      </div>
+      <div class="effect-item" onclick="addEffect('checklist')">
+        <div class="effect-icon">✅</div>
+        <div class="effect-info">
+          <div class="effect-name">清单列表</div>
+          <div class="effect-desc">带圆点的可编辑列表</div>
+        </div>
+        <div class="effect-add">＋</div>
+      </div>
+      <div class="effect-item" onclick="addEffect('quote')">
+        <div class="effect-icon">💬</div>
+        <div class="effect-info">
+          <div class="effect-name">引用块</div>
+          <div class="effect-desc">带左侧强调线</div>
+        </div>
+        <div class="effect-add">＋</div>
+      </div>
+      <div class="effect-item" onclick="addEffect('divider')">
+        <div class="effect-icon">—</div>
+        <div class="effect-info">
+          <div class="effect-name">分割线</div>
+          <div class="effect-desc">内容分区</div>
+        </div>
+        <div class="effect-add">＋</div>
+      </div>
+      <div class="effect-item" onclick="addEffect('card')">
+        <div class="effect-icon">🃏</div>
+        <div class="effect-info">
+          <div class="effect-name">内容卡片</div>
+          <div class="effect-desc">可编辑的卡片区块</div>
+        </div>
+        <div class="effect-add">＋</div>
+      </div>
+    </div>
+
+    <!-- LAYOUT TAB -->
+    <div class="tab-content" id="tab-layout">
+      <div class="prop-section">
+        <div class="prop-label">Slide 操作</div>
+        <div class="prop-row">
+          <button class="prop-btn" onclick="moveSlide(-1)">↑ 上移</button>
+          <button class="prop-btn" onclick="moveSlide(1)">↓ 下移</button>
+        </div>
+        <div class="prop-row">
+          <button class="prop-btn" onclick="duplicateSlide()">复制此页</button>
+          <button class="prop-btn" style="color:#EF4444;" onclick="deleteSlide()">删除此页</button>
+        </div>
+      </div>
+      <div class="prop-section">
+        <div class="prop-label">顶部色条</div>
+        <div class="prop-row">
+          <button class="prop-btn" onclick="setBarColor('linear-gradient(90deg,#FFD600,#FF5F1F)')">黄橙</button>
+          <button class="prop-btn" onclick="setBarColor('linear-gradient(90deg,#635BFF,#00D4AA)')">紫青</button>
+        </div>
+        <div class="prop-row">
+          <button class="prop-btn" onclick="setBarColor('linear-gradient(90deg,#A855F7,#6366F1)')">紫蓝</button>
+          <button class="prop-btn" onclick="setBarColor('#1C1917')">纯黑</button>
+        </div>
+      </div>
+      <div class="prop-section">
+        <div class="prop-label">背景</div>
+        <div class="prop-row">
+          <button class="prop-btn" onclick="setSlideBg('#FFFFFF')">白</button>
+          <button class="prop-btn" onclick="setSlideBg('#0A2540')">深蓝</button>
+          <button class="prop-btn" onclick="setSlideBg('#000')">黑</button>
+          <button class="prop-btn" onclick="setSlideBg('#F4EFE6')">米</button>
+        </div>
+      </div>
+      <div class="prop-section">
+        <div class="prop-label">截图模式</div>
+        <button class="prop-btn" onclick="screenshotMode()" style="width:100%;height:32px;">
+          📸 单页截图预览
+        </button>
+        <div style="font-size:10px;color:var(--e-muted);line-height:1.5;margin-top:4px;">
+          隐藏编辑 UI，适合截图。<br>按 E 返回编辑模式。
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING TEXT TOOLBAR -->
+<div class="text-toolbar" id="textToolbar">
+  <button class="tb-btn" title="粗体" onclick="execFmt('bold')"><b>B</b></button>
+  <button class="tb-btn" title="斜体" onclick="execFmt('italic')"><i>I</i></button>
+  <div class="tb-div"></div>
+  <button class="tb-btn" onclick="adjustSize(-2)">A−</button>
+  <button class="tb-btn" onclick="adjustSize(2)">A＋</button>
+  <div class="tb-div"></div>
+  <button class="tb-btn" onclick="applyColor('#FFD600')" style="color:#FFD600;font-weight:700;">●</button>
+  <button class="tb-btn" onclick="applyColor('#635BFF')" style="color:#635BFF;font-weight:700;">●</button>
+  <button class="tb-btn" onclick="applyColor('#00D4AA')" style="color:#00D4AA;font-weight:700;">●</button>
+  <button class="tb-btn" onclick="applyColor('#EF4444')" style="color:#EF4444;font-weight:700;">●</button>
+  <div class="tb-div"></div>
+  <button class="tb-btn" title="删除" onclick="deleteEffect()" style="color:#EF4444;">✕</button>
+</div>
+
+<div class="edit-tip">
+  <kbd>Click</kbd> 编辑文字 &nbsp;
+  <kbd>E</kbd> 截图预览 &nbsp;
+  <kbd>←→</kbd> 切换页面
+</div>
+
+<script>
+/* ═══════════════════════════════════
+   STATE
+═══════════════════════════════════ */
+let curSlide=0;
+let curTheme='t-bold';
+let slideCount=0;
+let lastFocused=null;
+
+/* ═══════════════════════════════════
+   SLIDE TEMPLATE
+═══════════════════════════════════ */
+function slideTemplate(n){
+  return `
+<div class="slide" data-slide="${n}" style="opacity:1;">
+  <div class="s-topbar"></div>
+  <div class="s-inner">
+    <div class="s-label" contenteditable="true" data-ph="LABEL · 标签">标题标签</div>
+    <div class="s-title" contenteditable="true" data-ph="大标题 (可直接改)">在这里写标题</div>
+    <div class="s-body" contenteditable="true" data-ph="正文内容（点击直接编辑）">
+点击任意文字可以直接编辑。<br>
+右侧可以插入交互组件。<br>
+顶部可以切换 5 套主题风格。
+    </div>
+    <div class="s-effects"></div>
+  </div>
+  <div class="s-footer">
+    <span class="s-brand" contenteditable="true">Tricia Notes</span>
+    <span class="s-pagenum">${String(n).padStart(2,'0')} / —</span>
+  </div>
+</div>`;
+}
+
+/* ═══════════════════════════════════
+   SLIDE MANAGEMENT
+═══════════════════════════════════ */
+const deck=document.getElementById('deck');
+const panel=document.getElementById('slidePanel');
+
+function addSlide(){
+  slideCount++;
+  const n=slideCount;
+  deck.insertAdjacentHTML('beforeend',slideTemplate(n));
+  updatePageNums();
+  goTo(deck.children.length-1);
+  rebuildNav();
+}
+
+function deleteSlide(){
+  if(deck.children.length<=1){alert('至少保留一页');return;}
+  deck.children[curSlide].remove();
+  updatePageNums();
+  curSlide=Math.min(curSlide, deck.children.length-1);
+  goTo(curSlide);
+  rebuildNav();
+}
+
+function duplicateSlide(){
+  const src=deck.children[curSlide];
+  const clone=src.cloneNode(true);
+  slideCount++;
+  clone.dataset.slide=slideCount;
+  src.after(clone);
+  updatePageNums();
+  goTo(curSlide+1);
+  rebuildNav();
+}
+
+function moveSlide(dir){
+  const slides=[...deck.children];
+  const newIdx=curSlide+dir;
+  if(newIdx<0||newIdx>=slides.length)return;
+  const el=slides[curSlide];
+  if(dir===-1) el.previousElementSibling.before(el);
+  else el.nextElementSibling.after(el);
+  curSlide=newIdx;
+  rebuildNav();
+  highlightThumb();
+}
+
+function goTo(n){
+  const slides=[...deck.children];
+  if(n<0||n>=slides.length)return;
+  // Position deck to show only curSlide via clip
+  curSlide=n;
+  // Simple single-slide display: hide others
+  slides.forEach((s,i)=>{
+    s.style.opacity= i===n?'1':'0';
+    s.style.pointerEvents= i===n?'auto':'none';
+    s.style.position='absolute';
+    s.style.top='0'; s.style.left='0';
+  });
+  highlightThumb();
+  updateCanvasTitle();
+}
+
+function updatePageNums(){
+  const total=deck.children.length;
+  [...deck.children].forEach((s,i)=>{
+    const pn=s.querySelector('.s-pagenum');
+    if(pn) pn.textContent=`${String(i+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}`;
+  });
+}
+
+/* ═══════════════════════════════════
+   THUMBNAIL NAVIGATOR
+═══════════════════════════════════ */
+function rebuildNav(){
+  const addBtn=panel.querySelector('.add-slide-btn');
+  [...panel.querySelectorAll('.slide-thumb')].forEach(t=>t.remove());
+  [...deck.children].forEach((s,i)=>{
+    const thumb=document.createElement('div');
+    thumb.className='slide-thumb'+(i===curSlide?' active':'');
+    thumb.onclick=()=>goTo(i);
+    // Mini preview via scale
+    const scale=146/430;
+    const inner=document.createElement('div');
+    inner.style.cssText=`width:430px;height:538px;transform:scale(${scale});transform-origin:top left;pointer-events:none;overflow:hidden;border-radius:4px;`;
+    // Clone slide inside theme wrapper for correct CSS variable resolution
+    const clone=s.cloneNode(true);
+    clone.style.position='static';
+    clone.style.opacity='1';
+    clone.style.pointerEvents='none';
+    clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+    const themeWrap=document.createElement('div');
+    themeWrap.className=`slide-deck ${curTheme}`;
+    themeWrap.style.cssText='width:430px;height:538px;position:relative;';
+    themeWrap.appendChild(clone);
+    inner.appendChild(themeWrap);
+    thumb.appendChild(inner);
+    const lbl=document.createElement('div');
+    lbl.className='thumb-label';
+    lbl.textContent=String(i+1).padStart(2,'0');
+    thumb.appendChild(lbl);
+    panel.insertBefore(thumb,addBtn);
+  });
+}
+
+function highlightThumb(){
+  [...panel.querySelectorAll('.slide-thumb')].forEach((t,i)=>{
+    t.classList.toggle('active',i===curSlide);
+  });
+}
+
+function updateCanvasTitle(){
+  // Already handled
+}
+
+/* ═══════════════════════════════════
+   THEME SWITCHING
+═══════════════════════════════════ */
+function setTheme(btn){
+  document.querySelectorAll('.theme-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  deck.className=`slide-deck ${btn.dataset.theme}`;
+  curTheme=btn.dataset.theme;
+  rebuildNav();
+}
+
+/* ═══════════════════════════════════
+   TEXT FORMATTING
+═══════════════════════════════════ */
+function execFmt(cmd){
+  document.execCommand(cmd,false,null);
+}
+
+function applyColor(c){
+  document.execCommand('foreColor',false,c);
+}
+
+function adjustSize(delta){
+  const el=document.activeElement;
+  if(!el||!el.isContentEditable)return;
+  const cur=parseInt(window.getComputedStyle(el).fontSize)||14;
+  el.style.fontSize=(cur+delta)+'px';
+  document.getElementById('sizeVal').textContent=(cur+delta)+'px';
+}
+
+function setBrand(text){
+  const brands=deck.querySelectorAll('.s-brand');
+  brands.forEach(b=>b.textContent=text);
+  rebuildNav();
+}
+
+function setBarColor(bg){
+  const slide=deck.children[curSlide];
+  const bar=slide.querySelector('.s-topbar');
+  if(bar) bar.style.background=bg;
+  rebuildNav();
+}
+
+function setSlideBg(bg){
+  const slide=deck.children[curSlide];
+  slide.style.background=bg;
+  rebuildNav();
+}
+
+/* ═══════════════════════════════════
+   EFFECTS INJECTION
+═══════════════════════════════════ */
+const effectTemplates={
+  progress:`<div class="e-progress">
+  <div class="e-progress-header">
+    <span contenteditable="true">完成进度</span>
+    <span contenteditable="true">78%</span>
+  </div>
+  <div class="e-progress-track">
+    <div class="e-progress-fill" data-target="78" style="width:0%"></div>
+  </div>
+</div>`,
+  stats:`<div class="e-stats">
+  <div class="e-stat">
+    <div class="e-stat-num counter" data-target="2847" contenteditable="false">0</div>
+    <div class="e-stat-label" contenteditable="true">已完成</div>
+  </div>
+  <div class="e-stat">
+    <div class="e-stat-num counter" data-target="99.7" contenteditable="false">0</div>
+    <div class="e-stat-label" contenteditable="true">准确率%</div>
+  </div>
+  <div class="e-stat">
+    <div class="e-stat-num counter" data-target="85" contenteditable="false">0</div>
+    <div class="e-stat-label" contenteditable="true">省成本%</div>
+  </div>
+</div>`,
+  flip:`<div class="e-flip" onclick="this.classList.toggle('flipped')">
+  <div class="e-flip-inner">
+    <div class="e-flip-front" contenteditable="true">点我翻转 — 正面文字</div>
+    <div class="e-flip-back" contenteditable="true">背面答案或解释</div>
+  </div>
+</div>`,
+  rings:`<div class="e-rings">
+  <div class="e-ring">
+    <svg viewBox="0 0 64 64"><circle class="e-ring-bg" cx="32" cy="32" r="27"/><circle class="e-ring-fill" cx="32" cy="32" r="27" stroke="var(--accent)" data-pct="78" style="stroke-dashoffset:170"/></svg>
+    <div class="e-ring-val counter" data-target="78">0%</div>
+    <div class="e-ring-lbl" contenteditable="true">完成率</div>
+  </div>
+  <div class="e-ring">
+    <svg viewBox="0 0 64 64"><circle class="e-ring-bg" cx="32" cy="32" r="27"/><circle class="e-ring-fill" cx="32" cy="32" r="27" stroke="var(--accent2)" data-pct="62" style="stroke-dashoffset:170"/></svg>
+    <div class="e-ring-val counter" data-target="62">0%</div>
+    <div class="e-ring-lbl" contenteditable="true">使用率</div>
+  </div>
+  <div class="e-ring">
+    <svg viewBox="0 0 64 64"><circle class="e-ring-bg" cx="32" cy="32" r="27"/><circle class="e-ring-fill" cx="32" cy="32" r="27" stroke="#4ADE80" data-pct="95" style="stroke-dashoffset:170"/></svg>
+    <div class="e-ring-val counter" data-target="95">0%</div>
+    <div class="e-ring-lbl" contenteditable="true">稳定性</div>
+  </div>
+</div>`,
+  tags:`<div class="e-tags">
+  <div class="e-tag e-tag-accent" contenteditable="true">主要标签</div>
+  <div class="e-tag" contenteditable="true">标签二</div>
+  <div class="e-tag" contenteditable="true">标签三</div>
+  <div class="e-tag" contenteditable="true">标签四</div>
+</div>`,
+  checklist:`<div class="e-checklist">
+  <div class="e-check-item" contenteditable="true"><div class="e-check-dot">✓</div>第一个要点，可以直接编辑</div>
+  <div class="e-check-item" contenteditable="true"><div class="e-check-dot">✓</div>第二个要点</div>
+  <div class="e-check-item" contenteditable="true"><div class="e-check-dot">✓</div>第三个要点</div>
+</div>`,
+  quote:`<div class="e-quote" contenteditable="true">这里写引用的文字或者重点结论，带左侧强调线效果。</div>`,
+  divider:`<div class="e-divider"></div>`,
+  card:`<div class="s-card" contenteditable="true">这是一个内容卡片，可以直接编辑里面的文字。适合放二级信息或补充说明。</div>`
+};
+
+function addEffect(type){
+  const slide=deck.children[curSlide];
+  const zone=slide.querySelector('.s-effects');
+  if(!zone)return;
+  const wrap=document.createElement('div');
+  wrap.innerHTML=effectTemplates[type];
+  zone.appendChild(wrap.firstElementChild||wrap);
+  // Animate in
+  const added=zone.lastElementChild;
+  if(added){
+    added.style.opacity='0'; added.style.transform='translateY(8px)';
+    requestAnimationFrame(()=>{
+      added.style.transition='all 0.3s ease';
+      added.style.opacity='1'; added.style.transform='none';
+    });
+  }
+  // Trigger animations
+  setTimeout(()=>runAnimations(slide),200);
+  rebuildNav();
+}
+
+function deleteEffect(){
+  const sel=window.getSelection();
+  if(!sel||sel.rangeCount===0)return;
+  let el=sel.anchorNode?.parentElement;
+  if(!el)return;
+  // Walk up to a direct child of s-effects or s-inner
+  while(el&&el.parentElement&&
+        !el.parentElement.classList.contains('s-effects')&&
+        !el.parentElement.classList.contains('s-inner')){
+    el=el.parentElement;
+  }
+  if(el&&el.parentElement){
+    el.style.transition='all 0.2s ease';
+    el.style.opacity='0'; el.style.transform='translateY(-8px)';
+    setTimeout(()=>{ el.remove(); rebuildNav(); },200);
+  }
+}
+
+/* ═══════════════════════════════════
+   ANIMATIONS (counter, rings, progress)
+═══════════════════════════════════ */
+function animNum(el, from, to, dur, fmt){
+  const start=performance.now();
+  function tick(now){
+    const t=Math.min((now-start)/dur,1);
+    const ease=1-Math.pow(1-t,3);
+    el.textContent=fmt(from+(to-from)*ease);
+    if(t<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function runAnimations(slide){
+  slide.querySelectorAll('.counter').forEach(el=>{
+    const t=parseFloat(el.dataset.target)||0;
+    const isFloat=el.dataset.target.includes('.');
+    animNum(el,0,t,1200,v=>isFloat?v.toFixed(1)+'%':Math.round(v).toLocaleString());
+  });
+  slide.querySelectorAll('.e-progress-fill').forEach(p=>{
+    setTimeout(()=>p.style.width=(p.dataset.target||0)+'%',100);
+  });
+  slide.querySelectorAll('.e-ring-fill').forEach(r=>{
+    const pct=parseFloat(r.dataset.pct)||0;
+    const offset=170*(1-pct/100);
+    setTimeout(()=>r.style.strokeDashoffset=offset,100);
+  });
+}
+
+/* ═══════════════════════════════════
+   PROP TABS
+═══════════════════════════════════ */
+function switchTab(btn){
+  document.querySelectorAll('.props-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+}
+
+/* ═══════════════════════════════════
+   FLOATING TOOLBAR
+═══════════════════════════════════ */
+const toolbar=document.getElementById('textToolbar');
+document.addEventListener('selectionchange',()=>{
+  const sel=window.getSelection();
+  if(!sel||sel.isCollapsed||sel.toString().trim()===''){
+    toolbar.classList.remove('visible'); return;
+  }
+  const el=sel.anchorNode?.parentElement;
+  if(!el||!el.closest('[contenteditable]')){ toolbar.classList.remove('visible'); return; }
+  const range=sel.getRangeAt(0);
+  const rect=range.getBoundingClientRect();
+  toolbar.style.top=(rect.top-44)+'px';
+  toolbar.style.left=Math.max(4,rect.left+(rect.width/2)-toolbar.offsetWidth/2)+'px';
+  toolbar.classList.add('visible');
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.text-toolbar'))toolbar.classList.remove('visible');
+  // Track focused element for size display
+  const el=e.target.closest('[contenteditable]');
+  if(el){
+    lastFocused=el;
+    const sz=parseInt(window.getComputedStyle(el).fontSize)||14;
+    document.getElementById('sizeVal').textContent=sz+'px';
+  }
+});
+
+/* ═══════════════════════════════════
+   SCREENSHOT MODE
+═══════════════════════════════════ */
+let inScreenshot=false;
+function screenshotMode(){
+  inScreenshot=!inScreenshot;
+  const els=['.top-bar','.slide-panel','.props-panel','.edit-tip','.text-toolbar'];
+  els.forEach(s=>{
+    const el=document.querySelector(s);
+    if(el)el.style.display=inScreenshot?'none':'';
+  });
+  const body=document.querySelector('.editor-body');
+  if(body)body.style.marginTop=inScreenshot?'0':'';
+  document.querySelectorAll('[contenteditable]').forEach(el=>{
+    el.contentEditable=inScreenshot?'false':'true';
+  });
+  if(inScreenshot){
+    document.querySelector('.canvas-area').style.height='100vh';
+    document.querySelector('.canvas-area').style.marginTop='0';
+    document.querySelector('.canvas-wrapper')?.querySelector('::before');
+  }
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.target.isContentEditable)return;
+  if(e.key==='e'||e.key==='E'){screenshotMode();}
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') goTo(curSlide+1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp') goTo(curSlide-1);
+});
+
+/* ═══════════════════════════════════
+   EXPORT HTML
+═══════════════════════════════════ */
+function exportHTML(){
+  const deckClone=deck.cloneNode(true);
+  // Set all slides hidden; JS in export will show active one
+  [...deckClone.children].forEach(s=>{
+    s.style.position='absolute'; s.style.opacity='0'; s.style.pointerEvents='none';
+    s.removeAttribute('data-slide');
+  });
+  // Remove contenteditable
+  deckClone.querySelectorAll('[contenteditable]').forEach(el=>{
+    el.removeAttribute('contenteditable');
+    el.removeAttribute('data-ph');
+  });
+  // Reset animations to 0 (they'll play on view)
+  deckClone.querySelectorAll('.e-progress-fill').forEach(p=>p.style.width='0%');
+  deckClone.querySelectorAll('.e-ring-fill').forEach(r=>r.style.strokeDashoffset='170');
+  deckClone.querySelectorAll('.counter').forEach(el=>el.textContent='0');
+
+  const total=deck.children.length;
+  const themeClass=curTheme;
+
+  const html=`<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slides — Tricia Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+.slide-deck{width:430px;height:538px;position:relative;}
+${getSlideCSS()}
+body{width:430px;height:538px;overflow:hidden;margin:0;background:#000;}
+.slide{opacity:0;pointer-events:none;}
+</style>
+</head>
+<body>
+<div class="slide-deck ${themeClass}" id="deck">
+${deckClone.innerHTML}
+</div>
+<script>
+const slides=document.querySelectorAll('.slide');
+const total=${total};
+let cur=0;
+const params=new URLSearchParams(location.search);
+const ssMode=params.get('slide');
+
+function goTo(n){
+  if(n<0||n>=total)return;
+  slides[cur].style.opacity='0'; slides[cur].style.pointerEvents='none';
+  cur=n;
+  slides[cur].style.opacity='1'; slides[cur].style.pointerEvents='auto';
+  runAnimations(slides[cur]);
+}
+function runAnimations(slide){
+  slide.querySelectorAll('.counter').forEach(el=>{
+    const t=parseFloat(el.dataset.target)||0;
+    const isFloat=el.dataset.target?.includes('.');
+    animNum(el,0,t,1200,v=>isFloat?v.toFixed(1)+'%':Math.round(v).toLocaleString());
+  });
+  slide.querySelectorAll('.e-progress-fill').forEach(p=>{
+    setTimeout(()=>p.style.width=(p.dataset.target||0)+'%',100);
+  });
+  slide.querySelectorAll('.e-ring-fill').forEach(r=>{
+    const pct=parseFloat(r.dataset.pct)||0;
+    setTimeout(()=>r.style.strokeDashoffset=170*(1-pct/100),100);
+  });
+}
+function animNum(el,from,to,dur,fmt){
+  const start=performance.now();
+  function tick(now){
+    const t=Math.min((now-start)/dur,1);
+    const ease=1-Math.pow(1-t,3);
+    el.textContent=fmt(from+(to-from)*ease);
+    if(t<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+if(ssMode!==null){
+  const si=parseInt(ssMode)-1;
+  slides.forEach((s,i)=>{s.style.opacity=i===si?'1':'0';s.style.pointerEvents=i===si?'auto':'none';});
+  if(si>=0&&si<total){runAnimations(slides[si]);}
+  cur=si;
+} else {
+  slides.forEach((s,i)=>{s.style.opacity=i===0?'1':'0';s.style.pointerEvents=i===0?'auto':'none';});
+  runAnimations(slides[0]);
+}
+document.body.addEventListener('click',()=>goTo(cur+1));
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' ')goTo(cur+1);
+  if(e.key==='ArrowLeft')goTo(cur-1);
+});
+<\/script>
+
+<script>
+/**
+ * edit-kit.js — Tricia Notes 通用编辑套件
+ * 嵌入任意 slide HTML 后，按 E 进入编辑模式
+ */
+(function(){
+  let editMode=false;
+
+  /* ── 注入 CSS ── */
+  const css=`
+#ek-btn{
+  position:fixed;top:12px;right:12px;z-index:9999;
+  width:32px;height:32px;border-radius:8px;
+  background:rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.5);font-size:13px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(8px);transition:all 0.2s;
+  opacity:0;
+}
+body:hover #ek-btn{opacity:1;}
+#ek-btn.on{background:rgba(94,106,210,0.8);color:#fff;border-color:rgba(94,106,210,0.5);opacity:1;}
+#ek-toolbar{
+  position:fixed;z-index:9999;
+  background:rgba(20,20,20,0.95);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:8px;padding:4px;
+  display:none;gap:3px;align-items:center;
+  backdrop-filter:blur(12px);
+  box-shadow:0 8px 24px rgba(0,0,0,0.4);
+}
+#ek-toolbar.show{display:flex;}
+.ek-tb{
+  width:26px;height:26px;border-radius:5px;border:none;
+  background:transparent;color:#ddd;font-size:11px;font-weight:600;
+  cursor:pointer;transition:all 0.15s;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;
+}
+.ek-tb:hover{background:rgba(255,255,255,0.1);color:#fff;}
+.ek-sep{width:1px;height:16px;background:rgba(255,255,255,0.1);}
+.ek-color{
+  width:16px;height:16px;border-radius:4px;
+  cursor:pointer;border:2px solid transparent;transition:all 0.15s;
+  flex-shrink:0;
+}
+.ek-color:hover{border-color:#fff;transform:scale(1.15);}
+#ek-toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:rgba(20,20,20,0.9);border:1px solid rgba(255,255,255,0.1);
+  color:#aaa;font-size:11px;padding:6px 14px;border-radius:7px;
+  backdrop-filter:blur(8px);z-index:9999;
+  opacity:0;transition:opacity 0.3s;pointer-events:none;
+  font-family:-apple-system,'Inter',sans-serif;
+}
+#ek-toast.show{opacity:1;}
+[data-ek]{outline:none;}
+[data-ek]:hover{outline:1px dashed rgba(94,106,210,0.35);outline-offset:2px;border-radius:2px;}
+[data-ek]:focus{outline:2px dashed rgba(94,106,210,0.6);outline-offset:2px;border-radius:2px;}
+`;
+  const styleEl=document.createElement('style');
+  styleEl.textContent=css;
+  document.head.appendChild(styleEl);
+
+  /* ── 控件 HTML ── */
+  const btn=document.createElement('button');
+  btn.id='ek-btn'; btn.title='编辑模式 (E)'; btn.textContent='✏';
+  document.body.appendChild(btn);
+
+  const toolbar=document.createElement('div');
+  toolbar.id='ek-toolbar';
+  toolbar.innerHTML=`
+    <button class="ek-tb" title="粗体" data-cmd="bold"><b>B</b></button>
+    <button class="ek-tb" title="斜体" data-cmd="italic"><i>I</i></button>
+    <div class="ek-sep"></div>
+    <button class="ek-tb" data-cmd="size-" title="缩小字号">A−</button>
+    <button class="ek-tb" data-cmd="size+" title="放大字号">A＋</button>
+    <div class="ek-sep"></div>
+    <div class="ek-color" style="background:#FFD600" data-color="#FFD600"></div>
+    <div class="ek-color" style="background:#FF5F1F" data-color="#FF5F1F"></div>
+    <div class="ek-color" style="background:#635BFF" data-color="#635BFF"></div>
+    <div class="ek-color" style="background:#00D4AA" data-color="#00D4AA"></div>
+    <div class="ek-color" style="background:#4ADE80" data-color="#4ADE80"></div>
+    <div class="ek-color" style="background:#EF4444" data-color="#EF4444"></div>
+    <div class="ek-color" style="background:#FFFFFF;border:2px solid rgba(255,255,255,0.2)" data-color="#FFFFFF"></div>
+    <div class="ek-color" style="background:#111111;border:2px solid rgba(255,255,255,0.2)" data-color="#111111"></div>
+    <div class="ek-sep"></div>
+    <button class="ek-tb" id="ek-save" title="下载修改后的 HTML (Ctrl+S)">↓</button>
+  `;
+  document.body.appendChild(toolbar);
+
+  const toast=document.createElement('div');
+  toast.id='ek-toast';
+  document.body.appendChild(toast);
+
+  /* ── 自动检测所有文字元素 ── */
+  const SKIP_TAGS=new Set(['SCRIPT','STYLE','NOSCRIPT','META','LINK','HEAD','HTML','BODY','SVG','PATH','BUTTON','INPUT','SELECT','TEXTAREA']);
+  const SKIP_CLASSES=['nav','navigation','ek-','top-bar','prev-btn','next-btn','nav-btn','nav-dot'];
+
+  function hasDirectText(el){
+    return [...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim().length>2);
+  }
+  function isSkipped(el){
+    if(SKIP_TAGS.has(el.tagName))return true;
+    const cls=el.className||'';
+    if(SKIP_CLASSES.some(c=>cls.includes(c)))return true;
+    if(el.closest('button,nav,script,style,[id*="nav"],[id*="btn"],[class*="nav"],[class*="btn"]'))return true;
+    return false;
+  }
+
+  function markEditable(){
+    // Walk all elements, mark those with direct text content
+    document.querySelectorAll('*').forEach(el=>{
+      if(isSkipped(el))return;
+      if(hasDirectText(el)){
+        el.dataset.ek='1';
+      }
+    });
+  }
+
+  /* ── Toggle ── */
+  function setEditMode(on){
+    editMode=on;
+    btn.classList.toggle('on',on);
+    btn.textContent=on?'✓':'✏';
+
+    markEditable();
+    document.querySelectorAll('[data-ek]').forEach(el=>{
+      el.contentEditable=on?'true':'false';
+    });
+
+    showToast(on?'编辑模式 ON — 点文字直接改，Ctrl+S 保存':'已退出编辑模式');
+  }
+
+  /* ── 工具栏操作 ── */
+  toolbar.querySelectorAll('[data-cmd]').forEach(el=>{
+    el.addEventListener('mousedown',e=>{
+      e.preventDefault();
+      const cmd=el.dataset.cmd;
+      if(cmd==='size-'||cmd==='size+'){
+        const active=document.activeElement;
+        if(active&&active.isContentEditable){
+          const cur=parseInt(window.getComputedStyle(active).fontSize)||14;
+          active.style.fontSize=(cur+(cmd==='size+'?2:-2))+'px';
+        }
+      } else {
+        document.execCommand(cmd,false,null);
+      }
+    });
+  });
+
+  toolbar.querySelectorAll('[data-color]').forEach(el=>{
+    el.addEventListener('mousedown',e=>{
+      e.preventDefault();
+      document.execCommand('foreColor',false,el.dataset.color);
+    });
+  });
+
+  /* ── 浮动工具条定位 ── */
+  document.addEventListener('selectionchange',()=>{
+    if(!editMode)return;
+    const sel=window.getSelection();
+    if(!sel||sel.isCollapsed||!sel.toString().trim()){
+      toolbar.classList.remove('show'); return;
+    }
+    const el=sel.anchorNode?.parentElement;
+    if(!el?.closest('[data-ek]')){ toolbar.classList.remove('show'); return; }
+    const rect=sel.getRangeAt(0).getBoundingClientRect();
+    toolbar.style.top=Math.max(4,rect.top-40)+'px';
+    toolbar.style.left=Math.max(4,rect.left+rect.width/2-toolbar.offsetWidth/2)+'px';
+    toolbar.classList.add('show');
+  });
+  document.addEventListener('mousedown',e=>{
+    if(!e.target.closest('#ek-toolbar')) toolbar.classList.remove('show');
+  });
+
+  /* ── 保存 ── */
+  function saveHTML(){
+    const clone=document.documentElement.cloneNode(true);
+    // 关闭编辑模式标记
+    clone.querySelectorAll('[data-ek]').forEach(el=>{
+      el.removeAttribute('contenteditable');
+      // 保留 data-ek 以便下次打开仍可编辑
+    });
+    // 移除工具栏 DOM（嵌入 JS 会重新创建）
+    ['ek-btn','ek-toolbar','ek-toast'].forEach(id=>{
+      clone.querySelector('#'+id)?.remove();
+    });
+    // 移除我们注入的 style（嵌入 JS 会重新创建）
+    [...clone.querySelectorAll('style')].forEach(s=>{
+      if(s.textContent.includes('#ek-btn'))s.remove();
+    });
+    const html='<!DOCTYPE html>\n'+clone.outerHTML;
+    const blob=new Blob([html],{type:'text/html'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    const ts=new Date().toISOString().slice(0,10);
+    a.download=`slides-edited-${ts}.html`;
+    a.click();
+    showToast('已保存 ↓');
+  }
+
+  document.getElementById('ek-save').addEventListener('mousedown',e=>{
+    e.preventDefault(); saveHTML();
+  });
+
+  /* ── 键盘 ── */
+  document.addEventListener('keydown',e=>{
+    if(e.key==='e'||e.key==='E'){
+      if(!document.activeElement?.isContentEditable){
+        setEditMode(!editMode); return;
+      }
+    }
+    if((e.ctrlKey||e.metaKey)&&e.key==='s'){
+      e.preventDefault(); saveHTML();
+    }
+  });
+
+  btn.addEventListener('click',()=>setEditMode(!editMode));
+
+  /* ── Toast ── */
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>toast.classList.remove('show'),2200);
+  }
+
+  /* ── init ── */
+  markEditable();
+  showToast('按 E 进入编辑模式');
+})();
+
+</script>
+</body>
+</html>`;
+
+  const blob=new Blob([html],{type:'text/html'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='slides-tricia.html';
+  a.click();
+}
+
+function getSlideCSS(){
+  return [...document.styleSheets]
+    .flatMap(s=>{try{return [...s.cssRules];}catch(e){return[];}})
+    .filter(r=>r.selectorText&&(
+      r.selectorText.includes('.slide-deck')||
+      r.selectorText.includes('.slide')||
+      r.selectorText.includes('.s-')||
+      r.selectorText.includes('.e-')||
+      r.selectorText.includes('.t-')
+    )&&!r.selectorText.includes('[contenteditable]'))
+    .map(r=>r.cssText)
+    .join('\n');
+}
+
+/* ═══════════════════════════════════
+   CANVAS SCALE
+═══════════════════════════════════ */
+function scaleCanvas(){
+  const area=document.querySelector('.canvas-area');
+  const wrap=document.getElementById('canvasWrapper');
+  const aw=area.clientWidth-80;
+  const ah=area.clientHeight-80;
+  const scale=Math.min(aw/430, ah/538, 1.6);
+  wrap.style.transform=`scale(${scale})`;
+  wrap.style.transformOrigin='center center';
+}
+window.addEventListener('resize',scaleCanvas);
+
+/* ═══════════════════════════════════
+   INIT
+═══════════════════════════════════ */
+addSlide();
+addSlide();
+scaleCanvas();
+
+// After adding slides, run animations on first
+setTimeout(()=>runAnimations(deck.children[0]),200);
+</script>
+</body>
+</html>
