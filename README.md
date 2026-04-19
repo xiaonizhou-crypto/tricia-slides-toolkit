@@ -4,6 +4,12 @@
 
 包含：8 套暗色主题系统、10 个可复用动效组件、Premium 视觉素材（App Icon/Neon Glow/自定义 SVG 插图）、可视化 Slide 编辑器。
 
+**在线预览（无需下载）：**
+- [🎬 动效组件库](https://xiaonizhou-crypto.github.io/tricia-slides-toolkit/demos/interactions-demo.html)
+- [🎨 8套主题展示](https://xiaonizhou-crypto.github.io/tricia-slides-toolkit/demos/premium-themes-demo.html)
+- [✨ Premium 视觉素材](https://xiaonizhou-crypto.github.io/tricia-slides-toolkit/demos/premium-visuals-demo.html)
+- [🖊 可视化编辑器](https://xiaonizhou-crypto.github.io/tricia-slides-toolkit/slide-editor.html)
+
 ---
 
 ## 文件说明
