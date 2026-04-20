@@ -54,6 +54,7 @@ body:hover #ek-btn{opacity:1;}
 [data-ek]{outline:none;}
 [data-ek]:hover{outline:1px dashed rgba(94,106,210,0.35);outline-offset:2px;border-radius:2px;}
 [data-ek]:focus{outline:2px dashed rgba(94,106,210,0.6);outline-offset:2px;border-radius:2px;}
+[data-ek][contenteditable="true"]{user-select:text!important;-webkit-user-select:text!important;cursor:text!important;}
 `;
   const styleEl=document.createElement('style');
   styleEl.textContent=css;
@@ -121,9 +122,13 @@ body:hover #ek-btn{opacity:1;}
     btn.classList.toggle('on',on);
     btn.textContent=on?'✓':'✏';
 
+    // 覆盖 user-select:none，否则 contenteditable 无法输入
+    document.body.style.userSelect=on?'text':'';
+    document.body.style.webkitUserSelect=on?'text':'';
     markEditable();
     document.querySelectorAll('[data-ek]').forEach(el=>{
       el.contentEditable=on?'true':'false';
+      el.style.cursor=on?'text':'';
     });
 
     showToast(on?'编辑模式 ON — 点文字直接改，Ctrl+S 保存':'已退出编辑模式');
